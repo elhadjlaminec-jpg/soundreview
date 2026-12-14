@@ -3,7 +3,7 @@ function e(?string $texte): string {
     return htmlspecialchars($texte ?? '', ENT_QUOTES, 'UTF-8');
 }
 
-function decouperTitre(string $titre): array {
+function decouperTitre($titre) {
     $morceaux = explode(' - ', $titre, 2);
     if (count($morceaux) === 2) {
         return ['artiste' => trim($morceaux[0]), 'album' => trim($morceaux[1])];
@@ -11,13 +11,13 @@ function decouperTitre(string $titre): array {
     return ['artiste' => '', 'album' => $titre];
 }
 
-function stylePochette(int $id): string {
+function stylePochette($id) {
     $teinte = ($id * 47) % 360;
     $teinte2 = ($teinte + 40) % 360;
     return "background: linear-gradient(135deg, hsl($teinte, 65%, 45%), hsl($teinte2, 70%, 22%));";
 }
 
-function initialesAlbum(string $album): string {
+function initialesAlbum($album) {
     $mots = preg_split('/\s+/', trim($album));
     $initiales = '';
     foreach (array_slice($mots, 0, 2) as $mot) {
@@ -26,6 +26,7 @@ function initialesAlbum(string $album): string {
     return $initiales;
 }
 
-function lienActif(string $chemin): string {
-    return str_ends_with($_SERVER['SCRIPT_NAME'] ?? '', $chemin) ? 'active' : '';
+function lienActif($chemin) {
+    $script = $_SERVER['SCRIPT_NAME'] ?? '';
+    return substr($script, -strlen($chemin)) === $chemin ? 'active' : '';
 }
