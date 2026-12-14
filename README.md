@@ -5,16 +5,16 @@ Projet web IPSSI (BTC 1re année, sujet « REVIEWEO ») : une plateforme où des
 ## Technologies
 HTML, CSS, Bootstrap 5 (thème sombre façon lecteur de musique) · JavaScript (filtrage dynamique, likes en AJAX) · PHP 7.4 ou plus (PDO) · MySQL / MariaDB · Git / GitHub
 
-## Installation
+## Installation (WAMP ou MAMP)
 
-Prérequis : Git et un serveur local (WAMP sur Windows, MAMP sur Mac, ou XAMPP).
+Prérequis : Git et WAMP (Windows) ou MAMP (Mac), démarré.
 
-| | WAMP (Windows) | MAMP (Mac) | XAMPP |
-|---|---|---|---|
-| Dossier du site | `C:\wamp64\www` | `/Applications/MAMP/htdocs` | `C:\xampp\htdocs` |
-| phpMyAdmin | http://localhost/phpmyadmin | http://localhost:8888/phpMyAdmin | http://localhost/phpmyadmin |
-| Identifiants MySQL | `root` sans mot de passe | `root` / `root` | `root` sans mot de passe |
-| Adresse du site | http://localhost/soundreview | http://localhost:8888/soundreview | http://localhost/soundreview |
+| | WAMP (Windows) | MAMP (Mac) |
+|---|---|---|
+| Dossier du site | `C:\wamp64\www` | `/Applications/MAMP/htdocs` |
+| phpMyAdmin | http://localhost/phpmyadmin | http://localhost:8888/phpMyAdmin |
+| Identifiants MySQL | `root` sans mot de passe | `root` / `root` |
+| Adresse du site | http://localhost/soundreview | http://localhost:8888/soundreview |
 
 ### 1. Récupérer le projet
 
@@ -34,25 +34,13 @@ cd soundreview
 cp config/database.example.php config/database.php
 ```
 
-XAMPP : même chose que WAMP, dans `C:\xampp\htdocs`.
+Il n'y a rien à modifier dans `config/database.php` : le site trouve tout seul la base de MAMP (port 8889, root/root) ou de WAMP (port 3306, root sans mot de passe).
 
-### 2. Régler la connexion à la base
-
-Ouvrir `config/database.php` :
-- WAMP et XAMPP : rien à changer.
-- MAMP : remplacer les deux lignes par
-  ```php
-  $host = '127.0.0.1;port=8889';
-  $pass = 'root';
-  ```
-
-`config/database.php` n'est pas envoyé sur GitHub : chacun garde ses propres réglages.
-
-### 3. Créer la base
+### 2. Créer la base
 
 Dans phpMyAdmin, onglet **Importer**, choisir `sql/soundreview.sql` puis **Exécuter**. Le script crée la base `soundreview` avec des données d'exemple.
 
-### 4. Ouvrir le site
+### 3. Ouvrir le site
 
 Aller à l'adresse du site (voir le tableau) et recharger avec Ctrl+F5 (Windows) ou Cmd+Maj+R (Mac).
 
@@ -64,6 +52,8 @@ git checkout main
 git pull
 ```
 Si le fichier `sql/soundreview.sql` a changé, le réimporter dans phpMyAdmin.
+
+Si vous aviez déjà un `config/database.php` qui ne marche pas, recopiez-le depuis `config/database.example.php` (commande de l'étape 1).
 
 ## Comptes de test (mot de passe : `password123`)
 | Pseudo | Rôle |
