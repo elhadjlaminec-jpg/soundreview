@@ -1,0 +1,67 @@
+/* =====================================================================
+   SoundReview - charte graphique (inspirée de Letterboxd)
+   Responsable : Membre 5
+   Bootstrap est chargé en thème sombre (data-bs-theme="dark" sur <html>).
+   ===================================================================== */
+
+:root {
+    --sr-bg:        #14181C;   /* fond de page */
+    --sr-surface:   #1C2228;   /* cartes, formulaires */
+    --sr-surface-2: #2C3440;   /* survol, bordures */
+    --sr-text:      #E1E7EC;   /* texte principal */
+    --sr-muted:     #8899AA;   /* texte secondaire, dates */
+    --sr-orange:    #FF8000;   /* accent principal : boutons, notes */
+    --sr-green:     #00C030;   /* succès, like actif */
+    --sr-blue:      #40BCF4;   /* liens, catégories */
+    --sr-radius:    6px;
+
+    /* Branchement sur les variables de Bootstrap */
+    --bs-body-bg:        var(--sr-bg);
+    --bs-body-color:     var(--sr-text);
+    --bs-secondary-color: var(--sr-muted);
+    --bs-link-color-rgb: 64, 188, 244;
+    --bs-border-color:   var(--sr-surface-2);
+}
+
+body {
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--sr-bg);
+    color: var(--sr-text);
+}
+
+/* Barre de navigation */
+.navbar { background: var(--sr-bg); border-bottom: 1px solid var(--sr-surface-2); }
+.navbar-brand { font-weight: 800; letter-spacing: -0.02em; }
+.navbar-brand span { color: var(--sr-orange); }
+
+/* Cartes de critiques */
+.card {
+    background: var(--sr-surface);
+    border: 1px solid var(--sr-surface-2);
+    border-radius: var(--sr-radius);
+    transition: transform .15s ease, border-color .15s ease;
+}
+.card:hover { transform: translateY(-2px); border-color: var(--sr-muted); }
+.card-epinglee { border-color: var(--sr-orange); }
+
+/* Note sur 10 */
+.note { color: var(--sr-orange); font-weight: 700; }
+
+/* Badges de catégorie */
+.badge-categorie {
+    background: transparent;
+    color: var(--sr-blue);
+    border: 1px solid var(--sr-blue);
+    font-weight: 500;
+}
+
+/* Boutons */
+.btn-sr { background: var(--sr-orange); color: #14181C; font-weight: 600; border: none; }
+.btn-sr:hover { background: #ff9933; color: #14181C; }
+
+/* Like */
+.btn-like { color: var(--sr-muted); background: none; border: none; }
+.btn-like.actif { color: var(--sr-green); }
+
+/* Texte secondaire */
+.text-muted-sr { color: var(--sr-muted) !important; }
