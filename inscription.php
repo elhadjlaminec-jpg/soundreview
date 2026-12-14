@@ -1,7 +1,4 @@
 <?php
-// Page d'inscription : crée un compte avec le rôle 1 (utilisateur) par défaut.
-// Le mot de passe est haché avec password_hash() avant d'être enregistré.
-// Responsable : Membre 2
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/functions.php';
@@ -21,7 +18,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $motDePasse   = $_POST['password'] ?? '';
     $confirmation = $_POST['confirmation'] ?? '';
 
-    // 1. Vérification des champs
     if (strlen($pseudo) < 3 || strlen($pseudo) > 50) {
         $erreurs[] = 'Le pseudo doit faire entre 3 et 50 caractères.';
     }
@@ -35,7 +31,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $erreurs[] = 'Les deux mots de passe ne sont pas identiques.';
     }
 
-    // 2. Le pseudo ou l'email sont-ils déjà pris ?
     if (empty($erreurs)) {
         $requete = $pdo->prepare('SELECT COUNT(*) FROM user WHERE pseudo = ? OR email = ?');
         $requete->execute([$pseudo, $email]);
@@ -44,13 +39,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    // 3. Tout est bon : on enregistre le compte
     if (empty($erreurs)) {
         $hash = password_hash($motDePasse, PASSWORD_DEFAULT);
         $requete = $pdo->prepare('INSERT INTO user (pseudo, email, password, role) VALUES (?, ?, ?, ?)');
         $requete->execute([$pseudo, $email, $hash, ROLE_UTILISATEUR]);
 
-        // Redirection vers la connexion avec un message de succès
         header('Location: /soundreview/connexion.php?inscrit=1');
         exit;
     }

@@ -1,18 +1,11 @@
 <?php
-// Accueil : liste des critiques (épinglées en premier) + filtres par catégorie et par note.
-// Les filtres marchent en PHP (formulaire GET) : ils fonctionnent même sans JavaScript.
-// Membre 6 pourra ajouter un filtrage dynamique en JS grâce aux attributs data-* des cartes.
-// Responsable : Membre 5 (HTML) / Membre 6 (filtrage JS)
 require_once __DIR__ . '/config/database.php';
 
-// 1. Lecture des filtres choisis dans l'URL (ex : index.php?categorie=3&note_min=8)
-$categorieChoisie = (int) ($_GET['categorie'] ?? 0);   // 0 = toutes les catégories
-$noteMin          = (int) ($_GET['note_min'] ?? 0);    // 0 = toutes les notes
+$categorieChoisie = (int) ($_GET['categorie'] ?? 0);
+$noteMin          = (int) ($_GET['note_min'] ?? 0);
 
-// 2. Liste des catégories pour le menu déroulant
 $categories = $pdo->query('SELECT id, nom FROM categorie ORDER BY nom')->fetchAll();
 
-// 3. Requête des critiques, avec auteur, nombre de likes et catégories
 $sql = "SELECT c.id, c.titre, c.contenu, c.note, c.date_creation, c.epingle, u.pseudo,
                COUNT(DISTINCT l.id_user) AS nb_likes,
                GROUP_CONCAT(DISTINCT cat.nom ORDER BY cat.nom SEPARATOR ', ') AS categories,
@@ -25,15 +18,11 @@ $sql = "SELECT c.id, c.titre, c.contenu, c.note, c.date_creation, c.epingle, u.p
         WHERE c.note >= :note_min";
 $parametres = ['note_min' => $noteMin];
 
-// Filtre catégorie : on garde les critiques qui ont CETTE catégorie
-// (sous-requête pour continuer à afficher toutes leurs catégories sur la carte)
 if ($categorieChoisie > 0) {
     $sql .= " AND c.id IN (SELECT id_critique FROM critique_categorie WHERE id_categorie = :categorie)";
     $parametres['categorie'] = $categorieChoisie;
 }
 
-// GROUP BY : une ligne par critique (toutes les colonnes affichées sont listées,
-// sinon MySQL refuse la requête en mode ONLY_FULL_GROUP_BY). Épinglées d'abord, puis les plus récentes.
 $sql .= " GROUP BY c.id, c.titre, c.contenu, c.note, c.date_creation, c.epingle, u.pseudo
          ORDER BY c.epingle DESC, c.date_creation DESC, c.id DESC";
 
@@ -51,7 +40,6 @@ require __DIR__ . '/includes/header.php';
         <p class="text-muted-sr mb-0">Des avis sur les albums qui comptent, notés sur 10.</p>
     </div>
 
-    <!-- Filtres : le formulaire recharge la page avec ?categorie=...&note_min=... -->
     <form method="get" id="filtres" class="d-flex flex-wrap gap-2">
         <select name="categorie" id="filtre-categorie" class="form-select form-select-sm w-auto">
             <option value="0">Tous les genres</option>
@@ -79,7 +67,6 @@ require __DIR__ . '/includes/header.php';
 
 <div class="row g-4" id="liste-critiques">
     <?php foreach ($critiques as $critique): ?>
-        <!-- data-note et data-categories : utiles pour un filtrage en JavaScript -->
         <div class="col-sm-6 col-lg-4 carte-critique"
              data-note="<?= $critique['note'] ?>"
              data-categories="<?= e($critique['ids_categories']) ?>">
@@ -104,7 +91,6 @@ require __DIR__ . '/includes/header.php';
                         par <?= e($critique['pseudo']) ?> · <?= date('d/m/Y', strtotime($critique['date_creation'])) ?>
                     </p>
 
-                    <!-- Extrait : les 140 premiers caractères du contenu -->
                     <p class="card-text flex-grow-1">
                         <?= e(mb_strimwidth($critique['contenu'], 0, 140, '…')) ?>
                     </p>

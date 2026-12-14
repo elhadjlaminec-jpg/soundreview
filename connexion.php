@@ -1,12 +1,8 @@
 <?php
-// Page de connexion : vérifie le pseudo (ou l'email) et le mot de passe,
-// puis enregistre l'utilisateur dans $_SESSION['user'].
-// Responsable : Membre 2
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/functions.php';
 
-// Déjà connecté : inutile d'afficher le formulaire
 if (estConnecte()) {
     header('Location: /soundreview/index.php');
     exit;
@@ -15,7 +11,6 @@ if (estConnecte()) {
 $erreur = '';
 $identifiant = '';
 
-// Le formulaire a été envoyé
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $identifiant = trim($_POST['identifiant'] ?? '');
     $motDePasse  = $_POST['password'] ?? '';
@@ -23,17 +18,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($identifiant === '' || $motDePasse === '') {
         $erreur = 'Merci de remplir tous les champs.';
     } else {
-        // Requête préparée : le "?" empêche l'injection SQL
+
         $requete = $pdo->prepare('SELECT id, pseudo, password, role FROM user WHERE pseudo = ? OR email = ?');
         $requete->execute([$identifiant, $identifiant]);
         $utilisateur = $requete->fetch();
 
-        // password_verify compare le mot de passe tapé avec le hash stocké en base
         if ($utilisateur && password_verify($motDePasse, $utilisateur['password'])) {
-            // Nouvel identifiant de session (protection contre le vol de session)
+
             session_regenerate_id(true);
 
-            // On garde en session seulement ce dont on a besoin (jamais le mot de passe)
             $_SESSION['user'] = [
                 'id'     => (int) $utilisateur['id'],
                 'pseudo' => $utilisateur['pseudo'],
@@ -43,7 +36,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit;
         }
 
-        // Message volontairement vague : on ne dit pas si c'est le pseudo ou le mot de passe qui est faux
         $erreur = 'Identifiant ou mot de passe incorrect.';
     }
 }
