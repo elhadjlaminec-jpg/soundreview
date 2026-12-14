@@ -5,6 +5,8 @@
 --  Import : phpMyAdmin > Importer, ou  mysql -u root -p < soundreview.sql
 -- =====================================================================
 
+SET NAMES utf8mb4;
+
 DROP DATABASE IF EXISTS soundreview;
 CREATE DATABASE soundreview CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE soundreview;

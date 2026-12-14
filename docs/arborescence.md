@@ -20,7 +20,9 @@ soundreview/
 │   ├── header.php               <head>, Bootstrap, navbar selon le rôle         (Membre 5)
 │   ├── footer.php               pied de page + scripts                          (Membre 5)
 │   ├── auth.php                 session_start, exigerRole()                     (Membre 2)
-│   └── functions.php            e() pour htmlspecialchars, helpers              (Membre 1)
+│   ├── functions.php            e() pour htmlspecialchars, helpers              (Membre 1)
+│   ├── formulaire-critique.php  formulaire commun à creer.php et modifier.php   (Membre 3)
+│   └── valider-critique.php     vérifications du formulaire de critique         (Membre 3)
 │
 ├── dashboard/                   espace CRITIQUE (rôle >= 2)
 │   ├── index.php                tableau de bord : mes critiques, mes likes      (Membre 3)
@@ -36,7 +38,6 @@ soundreview/
 │
 ├── api/                         réponses JSON appelées en AJAX
 │   ├── like.php                 ajouter / retirer un like                       (Membre 6)
-│   └── critiques.php            optionnel : critiques filtrées en JSON          (Membre 6)
 │
 ├── assets/
 │   ├── css/style.css            styles en plus de Bootstrap                     (Membre 5)
