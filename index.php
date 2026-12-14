@@ -34,10 +34,19 @@ $titre = 'Accueil';
 require __DIR__ . '/includes/header.php';
 ?>
 
-<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
-    <div>
-        <h1 class="h3 mb-1">Les dernières critiques</h1>
-        <p class="text-muted-sr mb-0">Des avis sur les albums qui comptent, notés sur 10.</p>
+<section class="sr-hero mb-4">
+    <p class="small fw-bold text-uppercase mb-1">Critiques d'albums</p>
+    <h1 class="mb-2">Les dernières critiques</h1>
+    <p class="text-muted-sr mb-0">Des avis sur les albums qui comptent, notés sur 10.</p>
+</section>
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div class="sr-chips">
+        <a class="sr-chip <?= $categorieChoisie === 0 ? 'active' : '' ?>" href="?note_min=<?= $noteMin ?>">Tout</a>
+        <?php foreach ($categories as $categorie): ?>
+            <a class="sr-chip <?= $categorie['id'] == $categorieChoisie ? 'active' : '' ?>"
+               href="?categorie=<?= $categorie['id'] ?>&amp;note_min=<?= $noteMin ?>"><?= e($categorie['nom']) ?></a>
+        <?php endforeach; ?>
     </div>
 
     <form method="get" id="filtres" class="d-flex flex-wrap gap-2">
@@ -65,47 +74,41 @@ require __DIR__ . '/includes/header.php';
     <p class="text-muted-sr">Aucune critique ne correspond à ces filtres.</p>
 <?php endif; ?>
 
-<div class="row g-4" id="liste-critiques">
+<div class="row g-3" id="liste-critiques">
     <?php foreach ($critiques as $critique): ?>
-        <div class="col-sm-6 col-lg-4 carte-critique"
+        <?php $album = decouperTitre($critique['titre']); ?>
+        <div class="col-6 col-md-4 col-xl-3 col-xxl-2 carte-critique"
              data-note="<?= $critique['note'] ?>"
              data-categories="<?= e($critique['ids_categories']) ?>">
-            <article class="card h-100 <?= $critique['epingle'] ? 'card-epinglee' : '' ?>">
-                <div class="card-body d-flex flex-column">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <?php if ($critique['epingle']): ?>
-                            <span class="badge text-bg-warning">Épinglée</span>
-                        <?php else: ?>
-                            <span></span>
-                        <?php endif; ?>
-                        <span class="note fs-5"><?= $critique['note'] ?>/10</span>
-                    </div>
-
-                    <h2 class="h5 card-title">
-                        <a href="/soundreview/critique.php?id=<?= $critique['id'] ?>" class="stretched-link text-reset text-decoration-none">
-                            <?= e($critique['titre']) ?>
-                        </a>
-                    </h2>
-
-                    <p class="small text-muted-sr mb-2">
-                        par <?= e($critique['pseudo']) ?> · <?= date('d/m/Y', strtotime($critique['date_creation'])) ?>
-                    </p>
-
-                    <p class="card-text flex-grow-1">
-                        <?= e(mb_strimwidth($critique['contenu'], 0, 140, '…')) ?>
-                    </p>
-
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <?php if ($critique['categories']): ?>
-                                <?php foreach (explode(', ', $critique['categories']) as $nomCategorie): ?>
-                                    <span class="badge badge-categorie"><?= e($nomCategorie) ?></span>
-                                <?php endforeach; ?>
-                            <?php endif; ?>
-                        </div>
-                        <span class="small text-muted-sr text-nowrap">♥ <?= $critique['nb_likes'] ?></span>
-                    </div>
+            <article class="card sr-carte position-relative <?= $critique['epingle'] ? 'card-epinglee' : '' ?>">
+                <div class="sr-pochette" style="<?= stylePochette((int) $critique['id']) ?>">
+                    <span class="sr-pochette-initiales"><?= e(initialesAlbum($album['album'])) ?></span>
+                    <span class="sr-pochette-artiste"><?= e($album['artiste']) ?></span>
+                    <?php if ($critique['epingle']): ?>
+                        <span class="sr-badge-epingle" title="Épinglée"><i class="bi bi-pin-angle-fill"></i></span>
+                    <?php endif; ?>
+                    <span class="sr-note-rond"><?= $critique['note'] ?></span>
                 </div>
+
+                <h2 class="sr-carte-titre">
+                    <a href="/soundreview/critique.php?id=<?= $critique['id'] ?>" class="stretched-link"><?= e($album['album']) ?></a>
+                </h2>
+                <p class="small text-muted-sr mb-2">
+                    <?= $album['artiste'] !== '' ? e($album['artiste']) . ' · ' : '' ?><span class="note"><?= $critique['note'] ?>/10</span>
+                </p>
+                <p class="sr-carte-extrait mb-2"><?= e(mb_strimwidth($critique['contenu'], 0, 120, '…')) ?></p>
+
+                <div class="d-flex justify-content-between align-items-center small text-muted-sr mt-auto">
+                    <span class="text-truncate">par <?= e($critique['pseudo']) ?> · <?= date('d/m/Y', strtotime($critique['date_creation'])) ?></span>
+                    <span class="text-nowrap ms-2"><i class="bi bi-heart-fill"></i> <?= $critique['nb_likes'] ?></span>
+                </div>
+                <?php if ($critique['categories']): ?>
+                    <div class="mt-2">
+                        <?php foreach (explode(', ', $critique['categories']) as $nomCategorie): ?>
+                            <span class="badge badge-categorie"><?= e($nomCategorie) ?></span>
+                        <?php endforeach; ?>
+                    </div>
+                <?php endif; ?>
             </article>
         </div>
     <?php endforeach; ?>

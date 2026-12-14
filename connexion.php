@@ -45,8 +45,8 @@ require __DIR__ . '/includes/header.php';
 ?>
 
 <div class="row justify-content-center">
-    <div class="col-md-6 col-lg-4">
-        <h1 class="h3 mb-4">Connexion</h1>
+    <div class="col-md-8 col-lg-6 col-xl-4 pt-4">
+        <h1 class="h2 mb-4 text-center">Connexion</h1>
 
         <?php if (isset($_GET['inscrit'])): ?>
             <div class="alert alert-success">Compte créé ! Tu peux maintenant te connecter.</div>
@@ -56,7 +56,7 @@ require __DIR__ . '/includes/header.php';
             <div class="alert alert-danger"><?= e($erreur) ?></div>
         <?php endif; ?>
 
-        <form method="post" class="card p-4">
+        <form method="post" class="sr-formulaire">
             <div class="mb-3">
                 <label for="identifiant" class="form-label">Pseudo ou email</label>
                 <input type="text" id="identifiant" name="identifiant" class="form-control"
@@ -69,7 +69,7 @@ require __DIR__ . '/includes/header.php';
             <button type="submit" class="btn btn-sr w-100">Se connecter</button>
         </form>
 
-        <p class="mt-3 text-muted-sr small">
+        <p class="mt-3 text-muted-sr small text-center">
             Pas encore de compte ? <a href="/soundreview/inscription.php">Créer un compte</a>
         </p>
     </div>

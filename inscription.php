@@ -54,8 +54,8 @@ require __DIR__ . '/includes/header.php';
 ?>
 
 <div class="row justify-content-center">
-    <div class="col-md-6 col-lg-4">
-        <h1 class="h3 mb-4">Créer un compte</h1>
+    <div class="col-md-8 col-lg-6 col-xl-4 pt-4">
+        <h1 class="h2 mb-4 text-center">Créer un compte</h1>
 
         <?php if ($erreurs): ?>
             <div class="alert alert-danger">
@@ -67,7 +67,7 @@ require __DIR__ . '/includes/header.php';
             </div>
         <?php endif; ?>
 
-        <form method="post" class="card p-4">
+        <form method="post" class="sr-formulaire">
             <div class="mb-3">
                 <label for="pseudo" class="form-label">Pseudo</label>
                 <input type="text" id="pseudo" name="pseudo" class="form-control"
@@ -89,7 +89,7 @@ require __DIR__ . '/includes/header.php';
             <button type="submit" class="btn btn-sr w-100">Créer mon compte</button>
         </form>
 
-        <p class="mt-3 text-muted-sr small">
+        <p class="mt-3 text-muted-sr small text-center">
             Déjà inscrit ? <a href="/soundreview/connexion.php">Se connecter</a>
         </p>
     </div>
