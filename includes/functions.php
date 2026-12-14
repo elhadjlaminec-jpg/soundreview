@@ -30,3 +30,17 @@ function lienActif($chemin) {
     $script = $_SERVER['SCRIPT_NAME'] ?? '';
     return substr($script, -strlen($chemin)) === $chemin ? 'active' : '';
 }
+
+function lienDossierActif($dossier) {
+    $script = $_SERVER['SCRIPT_NAME'] ?? '';
+    return strpos($script, $dossier) !== false ? 'active' : '';
+}
+
+function ajouterMessage($texte, $type = 'success') {
+    $_SESSION['message'] = ['texte' => $texte, 'type' => $type];
+}
+
+function nomRole($role) {
+    $noms = [1 => 'Utilisateur', 2 => 'Critique', 3 => 'Administrateur'];
+    return $noms[$role] ?? 'Inconnu';
+}

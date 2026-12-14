@@ -12,7 +12,7 @@ require_once __DIR__ . '/functions.php';
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link href="/soundreview/assets/css/style.css?v=3" rel="stylesheet">
+    <link href="/soundreview/assets/css/style.css?v=4" rel="stylesheet">
 </head>
 <body>
 <div class="sr-app">
@@ -26,10 +26,10 @@ require_once __DIR__ . '/functions.php';
                 <a class="<?= lienActif('/soundreview/index.php') ?>" href="/soundreview/index.php"><i class="bi bi-house-door-fill"></i> Accueil</a>
                 <a href="/soundreview/index.php#filtres"><i class="bi bi-search"></i> Rechercher</a>
                 <?php if (roleActuel() >= ROLE_CRITIQUE): ?>
-                    <a class="<?= lienActif('/dashboard/index.php') ?>" href="/soundreview/dashboard/index.php"><i class="bi bi-collection-fill"></i> Mon tableau de bord</a>
+                    <a class="<?= lienDossierActif('/dashboard/') ?>" href="/soundreview/dashboard/index.php"><i class="bi bi-collection-fill"></i> Mon tableau de bord</a>
                 <?php endif; ?>
                 <?php if (roleActuel() >= ROLE_ADMIN): ?>
-                    <a class="<?= lienActif('/admin/index.php') ?>" href="/soundreview/admin/index.php"><i class="bi bi-shield-lock-fill"></i> Administration</a>
+                    <a class="<?= lienDossierActif('/admin/') ?>" href="/soundreview/admin/index.php"><i class="bi bi-shield-lock-fill"></i> Administration</a>
                 <?php endif; ?>
             </nav>
         </div>
@@ -77,3 +77,7 @@ require_once __DIR__ . '/functions.php';
             </div>
         </header>
         <main class="sr-contenu">
+            <?php if (isset($_SESSION['message'])): ?>
+                <div class="alert alert-<?= e($_SESSION['message']['type']) ?>"><?= e($_SESSION['message']['texte']) ?></div>
+                <?php unset($_SESSION['message']); ?>
+            <?php endif; ?>
