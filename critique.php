@@ -6,7 +6,7 @@ require_once __DIR__ . '/includes/functions.php';
 $id = (int) ($_GET['id'] ?? 0);
 
 $requete = $pdo->prepare(
-    "SELECT c.id, c.titre, c.contenu, c.note, c.date_creation, c.epingle, u.pseudo,
+    "SELECT c.id, c.titre, c.contenu, c.note, c.date_creation, c.epingle, c.id_user, u.pseudo,
             (SELECT COUNT(*) FROM likes l WHERE l.id_critique = c.id) AS nb_likes
      FROM critique c
      JOIN user u ON u.id = c.id_user
@@ -98,6 +98,16 @@ require __DIR__ . '/includes/header.php';
         </a>
     <?php endif; ?>
 </div>
+
+<?php if (estConnecte() && ($critique['id_user'] == $_SESSION['user']['id'] || roleActuel() >= ROLE_ADMIN)): ?>
+    <div class="d-flex gap-2 mb-4">
+        <a class="btn btn-sr-contour btn-sm" href="/soundreview/dashboard/modifier.php?id=<?= $critique['id'] ?>"><i class="bi bi-pencil"></i> Modifier</a>
+        <form method="post" action="/soundreview/dashboard/supprimer.php" onsubmit="return confirm('Supprimer cette critique ?');">
+            <input type="hidden" name="id" value="<?= $critique['id'] ?>">
+            <button type="submit" class="btn btn-sr-contour btn-sm"><i class="bi bi-trash"></i> Supprimer</button>
+        </form>
+    </div>
+<?php endif; ?>
 
 <article class="sr-critique-contenu">
     <?= nl2br(e($critique['contenu'])) ?>

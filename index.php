@@ -1,8 +1,11 @@
 <?php
 require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/functions.php';
 
 $categorieChoisie = (int) ($_GET['categorie'] ?? 0);
 $noteMin          = (int) ($_GET['note_min'] ?? 0);
+$recherche        = trim($_GET['q'] ?? '');
 
 $categories = $pdo->query('SELECT id, nom FROM categorie ORDER BY nom')->fetchAll();
 
@@ -23,12 +26,27 @@ if ($categorieChoisie > 0) {
     $parametres['categorie'] = $categorieChoisie;
 }
 
+if ($recherche !== '') {
+    $sql .= " AND (c.titre LIKE :recherche OR u.pseudo LIKE :recherche2)";
+    $parametres['recherche'] = '%' . $recherche . '%';
+    $parametres['recherche2'] = '%' . $recherche . '%';
+}
+
 $sql .= " GROUP BY c.id, c.titre, c.contenu, c.note, c.date_creation, c.epingle, u.pseudo
          ORDER BY c.epingle DESC, c.date_creation DESC, c.id DESC";
 
 $requete = $pdo->prepare($sql);
 $requete->execute($parametres);
 $critiques = $requete->fetchAll();
+
+$listeComplete = $categorieChoisie === 0 && $noteMin === 0 && $recherche === '';
+
+$mesLikes = [];
+if (estConnecte()) {
+    $requete = $pdo->prepare('SELECT id_critique FROM likes WHERE id_user = ?');
+    $requete->execute([$_SESSION['user']['id']]);
+    $mesLikes = $requete->fetchAll(PDO::FETCH_COLUMN);
+}
 
 $titre = 'Accueil';
 require __DIR__ . '/includes/header.php';
@@ -42,14 +60,16 @@ require __DIR__ . '/includes/header.php';
 
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
     <div class="sr-chips">
-        <a class="sr-chip <?= $categorieChoisie === 0 ? 'active' : '' ?>" href="?note_min=<?= $noteMin ?>">Tout</a>
+        <a class="sr-chip <?= $categorieChoisie === 0 ? 'active' : '' ?>" data-categorie="0" href="?note_min=<?= $noteMin ?>">Tout</a>
         <?php foreach ($categories as $categorie): ?>
-            <a class="sr-chip <?= $categorie['id'] == $categorieChoisie ? 'active' : '' ?>"
+            <a class="sr-chip <?= $categorie['id'] == $categorieChoisie ? 'active' : '' ?>" data-categorie="<?= $categorie['id'] ?>"
                href="?categorie=<?= $categorie['id'] ?>&amp;note_min=<?= $noteMin ?>"><?= e($categorie['nom']) ?></a>
         <?php endforeach; ?>
     </div>
 
     <form method="get" id="filtres" class="d-flex flex-wrap gap-2">
+        <input type="search" name="q" id="filtre-recherche" class="form-control form-control-sm sr-recherche"
+               placeholder="Album, artiste, critique…" value="<?= e($recherche) ?>">
         <select name="categorie" id="filtre-categorie" class="form-select form-select-sm w-auto">
             <option value="0">Tous les genres</option>
             <?php foreach ($categories as $categorie): ?>
@@ -70,16 +90,15 @@ require __DIR__ . '/includes/header.php';
     </form>
 </div>
 
-<?php if (empty($critiques)): ?>
-    <p class="text-muted-sr">Aucune critique ne correspond à ces filtres.</p>
-<?php endif; ?>
+<p id="aucun-resultat" class="text-muted-sr <?= empty($critiques) ? '' : 'd-none' ?>">Aucune critique ne correspond à ces filtres.</p>
 
-<div class="row g-3" id="liste-critiques">
+<div class="row g-3" id="liste-critiques" data-complet="<?= $listeComplete ? '1' : '0' ?>">
     <?php foreach ($critiques as $critique): ?>
         <?php $album = decouperTitre($critique['titre']); ?>
         <div class="col-6 col-md-4 col-xl-3 col-xxl-2 carte-critique"
              data-note="<?= $critique['note'] ?>"
-             data-categories="<?= e($critique['ids_categories']) ?>">
+             data-categories="<?= e($critique['ids_categories']) ?>"
+             data-recherche="<?= e(mb_strtolower($critique['titre'] . ' ' . $critique['pseudo'])) ?>">
             <article class="card sr-carte position-relative <?= $critique['epingle'] ? 'card-epinglee' : '' ?>">
                 <div class="sr-pochette" style="<?= stylePochette((int) $critique['id']) ?>">
                     <span class="sr-pochette-initiales"><?= e(initialesAlbum($album['album'])) ?></span>
@@ -100,7 +119,15 @@ require __DIR__ . '/includes/header.php';
 
                 <div class="d-flex justify-content-between align-items-center small text-muted-sr mt-auto">
                     <span class="text-truncate">par <?= e($critique['pseudo']) ?> · <?= date('d/m/Y', strtotime($critique['date_creation'])) ?></span>
-                    <span class="text-nowrap ms-2"><i class="bi bi-heart-fill"></i> <?= $critique['nb_likes'] ?></span>
+                    <?php if (estConnecte()): ?>
+                        <?php $dejaLike = in_array($critique['id'], $mesLikes); ?>
+                        <button type="button" class="btn-like text-nowrap ms-2 <?= $dejaLike ? 'actif' : '' ?>" data-id="<?= $critique['id'] ?>">
+                            <i class="bi <?= $dejaLike ? 'bi-heart-fill' : 'bi-heart' ?>"></i>
+                            <span class="nb-likes"><?= $critique['nb_likes'] ?></span>
+                        </button>
+                    <?php else: ?>
+                        <span class="text-nowrap ms-2"><i class="bi bi-heart-fill"></i> <?= $critique['nb_likes'] ?></span>
+                    <?php endif; ?>
                 </div>
                 <?php if ($critique['categories']): ?>
                     <div class="mt-2">
