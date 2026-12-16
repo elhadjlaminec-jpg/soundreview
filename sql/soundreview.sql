@@ -1,33 +1,18 @@
--- =====================================================================
---  SoundReview - Plateforme de critiques d'albums de musique
---  Script de création de la base MySQL + données de test
---  Compatible MySQL 8 / MariaDB (XAMPP, WAMP, MAMP)
---  Import : phpMyAdmin > Importer, ou  mysql -u root -p < soundreview.sql
--- =====================================================================
-
 SET NAMES utf8mb4;
 
 DROP DATABASE IF EXISTS soundreview;
 CREATE DATABASE soundreview CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE soundreview;
 
--- ---------------------------------------------------------------------
---  Table user
---  role : 1 = utilisateur, 2 = critique, 3 = administrateur
--- ---------------------------------------------------------------------
 CREATE TABLE user (
     id        INT AUTO_INCREMENT PRIMARY KEY,
     pseudo    VARCHAR(50)  NOT NULL UNIQUE,
     email     VARCHAR(150) NOT NULL UNIQUE,
-    password  VARCHAR(255) NOT NULL,          -- hash password_hash(), jamais en clair
+    password  VARCHAR(255) NOT NULL,
     role      INT          NOT NULL DEFAULT 1,
     CONSTRAINT chk_user_role CHECK (role IN (1, 2, 3))
 ) ENGINE=InnoDB;
 
--- ---------------------------------------------------------------------
---  Table critique
---  epingle : AJOUT (bonus "épingler une critique"), hors schéma imposé
--- ---------------------------------------------------------------------
 CREATE TABLE critique (
     id             INT AUTO_INCREMENT PRIMARY KEY,
     titre          VARCHAR(150) NOT NULL,
@@ -41,32 +26,21 @@ CREATE TABLE critique (
         REFERENCES user(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- ---------------------------------------------------------------------
---  Table categorie (genres musicaux)
--- ---------------------------------------------------------------------
 CREATE TABLE categorie (
     id   INT AUTO_INCREMENT PRIMARY KEY,
     nom  VARCHAR(50) NOT NULL UNIQUE
 ) ENGINE=InnoDB;
 
--- ---------------------------------------------------------------------
---  Table likes (= "Like" du sujet)
---  LIKE est un mot réservé SQL : on nomme la table "likes" pour éviter
---  d'avoir à l'écrire entre `backticks` dans chaque requête.
--- ---------------------------------------------------------------------
 CREATE TABLE likes (
     id_user      INT NOT NULL,
     id_critique  INT NOT NULL,
-    PRIMARY KEY (id_user, id_critique),       -- un seul like par personne et par critique
+    PRIMARY KEY (id_user, id_critique),
     CONSTRAINT fk_likes_user FOREIGN KEY (id_user)
         REFERENCES user(id) ON DELETE CASCADE,
     CONSTRAINT fk_likes_critique FOREIGN KEY (id_critique)
         REFERENCES critique(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- ---------------------------------------------------------------------
---  Table critique_categorie (association plusieurs-à-plusieurs)
--- ---------------------------------------------------------------------
 CREATE TABLE critique_categorie (
     id_critique   INT NOT NULL,
     id_categorie  INT NOT NULL,
@@ -76,11 +50,6 @@ CREATE TABLE critique_categorie (
     CONSTRAINT fk_cc_categorie FOREIGN KEY (id_categorie)
         REFERENCES categorie(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
-
--- =====================================================================
---  DONNÉES DE TEST
---  Mot de passe de TOUS les comptes de test : password123
--- =====================================================================
 
 INSERT INTO user (id, pseudo, email, password, role) VALUES
 (1, 'admin',      'admin@soundreview.test',  '$2y$10$JNrsIP1cJsb.S7MGqpC/ve16wZWgnFwSuXGppoammyLyXwXfLhg3y', 3),
@@ -135,19 +104,3 @@ INSERT INTO likes (id_user, id_critique) VALUES
 (6, 1), (6, 4), (6, 7),
 (2, 2), (3, 1), (4, 2);
 
--- =====================================================================
---  REQUÊTES UTILES (exemples pour le back)
--- =====================================================================
--- Listing des critiques avec auteur, nombre de likes et catégories
--- (critiques épinglées en premier) :
---
--- SELECT c.id, c.titre, c.note, c.date_creation, c.epingle, u.pseudo,
---        COUNT(DISTINCT l.id_user) AS nb_likes,
---        GROUP_CONCAT(DISTINCT cat.nom ORDER BY cat.nom SEPARATOR ', ') AS categories
--- FROM critique c
--- JOIN user u                     ON u.id = c.id_user
--- LEFT JOIN likes l               ON l.id_critique = c.id
--- LEFT JOIN critique_categorie cc ON cc.id_critique = c.id
--- LEFT JOIN categorie cat         ON cat.id = cc.id_categorie
--- GROUP BY c.id
--- ORDER BY c.epingle DESC, c.date_creation DESC;

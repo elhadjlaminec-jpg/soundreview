@@ -22,3 +22,17 @@ function exigerRole(int $roleMinimum): void {
         exit;
     }
 }
+
+if (estConnecte() && isset($pdo)) {
+    $requeteSession = $pdo->prepare('SELECT pseudo, role FROM user WHERE id = ?');
+    $requeteSession->execute([$_SESSION['user']['id']]);
+    $utilisateurSession = $requeteSession->fetch();
+
+    if ($utilisateurSession) {
+        $_SESSION['user']['pseudo'] = $utilisateurSession['pseudo'];
+        $_SESSION['user']['role'] = (int) $utilisateurSession['role'];
+    } else {
+        $_SESSION = [];
+        session_destroy();
+    }
+}

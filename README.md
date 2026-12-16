@@ -73,18 +73,16 @@ Si vous aviez déjà un `config/database.php` qui ne marche pas, recopiez-le dep
 MCD et MLD dans `docs/`. Deux écarts avec le schéma imposé : la table `Like` s'appelle `likes` (LIKE est un mot réservé SQL), et `critique.epingle` est ajouté pour le bonus « épingler ».
 
 ## Organisation Git
-- `main` est protégée : on n'y pousse jamais directement.
-- Une branche par fonctionnalité (`feature/auth`, `feature/crud-critique`, `feature/like-ajax`...), fusionnée par pull request relue.
-- Fusion des branches terminées chaque soir.
+- Un seul dépôt GitHub partagé par le groupe ; El Hadji Lamine CAMARA en est le responsable Git.
+- Le code est poussé directement sur la branche `main`.
+- Deux pull requests ont été ouvertes au début puis fermées sans fusion.
 
-## Équipe
+## Équipe (groupe 4)
 | Membre | Rôle |
 |---|---|
-| Membre 1 | BDD (MCD/MLD, SQL), README et slides |
-| Membre 2 | Connexion PDO, authentification, responsable Git |
-| Membre 3 | CRUD des critiques, tableau de bord |
-| Membre 4 | Espace administrateur, chef de projet |
-| Membre 5 | Maquette et intégration HTML/CSS/Bootstrap |
-| Membre 6 | JavaScript : filtrage dynamique et likes AJAX |
-
-_À compléter avec les prénoms et noms._
+| El Hadji Lamine CAMARA | Git, connexion PDO, inscription, connexion et sessions |
+| Ridwan BELKHATIR | Base de données (MCD, MLD, script SQL) et README |
+| Eva PEROZENI | Maquette et intégration HTML/CSS/Bootstrap |
+| Chehd DEBILI | Espace administrateur, chef de projet |
+| Ahmed OGBI | CRUD des critiques, tableau de bord |
+| Sami TORKHANI | JavaScript : filtrage dynamique et likes AJAX |
