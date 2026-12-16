@@ -1,0 +1,2376 @@
+<!doctype html>
+<html lang="fr" data-bs-theme="dark">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Toutes les pages · SoundReview</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+            rel="stylesheet"
+        />
+        <link href="../assets/css/style.css" rel="stylesheet" />
+    </head>
+    <body>
+        <div class="sr-app">
+            <aside class="sr-sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="sidebar">
+                <div class="sr-bloc">
+                    <a class="sr-logo" href="#page-index">
+                        <span class="sr-logo-icone"><i class="bi bi-vinyl-fill"></i></span>
+                        SoundReview
+                    </a>
+                    <nav class="sr-nav">
+                        <a href="#page-index"><i class="bi bi-house-door-fill"></i> Accueil</a>
+                        <a href="#filtres"><i class="bi bi-search"></i> Rechercher</a>
+                        <a href="#page-dashboard"><i class="bi bi-collection-fill"></i> Mon tableau de bord</a>
+                        <a href="#page-admin"><i class="bi bi-shield-lock-fill"></i> Administration</a>
+                    </nav>
+                </div>
+                <div class="sr-bloc sr-bloc-grand">
+                    <p class="sr-bloc-titre"><i class="bi bi-music-note-list"></i> Ta bibliothèque</p>
+                    <div class="sr-encart">
+                        <p class="fw-bold mb-1">Écris ta prochaine critique</p>
+                        <p class="small mb-3">Partage ton avis sur un album qui t'a marqué.</p>
+                        <a class="btn btn-light btn-sm rounded-pill fw-bold px-3" href="#page-creer"
+                            >Nouvelle critique</a
+                        >
+                    </div>
+                </div>
+            </aside>
+
+            <div class="sr-principal">
+                <header class="sr-topbar">
+                    <button
+                        class="btn sr-btn-rond d-lg-none"
+                        type="button"
+                        data-bs-toggle="offcanvas"
+                        data-bs-target="#sidebar"
+                        aria-label="Menu"
+                    >
+                        <i class="bi bi-list"></i>
+                    </button>
+                    <a class="sr-logo d-lg-none" href="#page-index">SoundReview</a>
+                    <div class="ms-auto d-flex align-items-center gap-2">
+                        <span class="sr-profil">
+                            <span class="sr-avatar">A</span>
+                            <span class="d-none d-sm-inline">admin</span>
+                        </span>
+                        <a class="btn btn-sr-contour btn-sm" href="#page-connexion">Déconnexion</a>
+                    </div>
+                </header>
+                <main class="sr-contenu">
+                    <div class="sr-chips mb-5">
+                        <a class="sr-chip" href="#page-index">Accueil</a>
+                        <a class="sr-chip" href="#page-critique-1">Random Access Memories</a>
+                        <a class="sr-chip" href="#page-critique-2">To Pimp a Butterfly</a>
+                        <a class="sr-chip" href="#page-critique-3">Kind of Blue</a>
+                        <a class="sr-chip" href="#page-critique-4">OK Computer</a>
+                        <a class="sr-chip" href="#page-critique-5">Multitude</a>
+                        <a class="sr-chip" href="#page-critique-6">Master of Puppets</a>
+                        <a class="sr-chip" href="#page-critique-7">Blonde</a>
+                        <a class="sr-chip" href="#page-critique-8">Exodus</a>
+                        <a class="sr-chip" href="#page-connexion">Connexion</a>
+                        <a class="sr-chip" href="#page-inscription">Inscription</a>
+                        <a class="sr-chip" href="#page-dashboard">Tableau de bord</a>
+                        <a class="sr-chip" href="#page-creer">Nouvelle critique</a>
+                        <a class="sr-chip" href="#page-modifier">Modifier une critique</a>
+                        <a class="sr-chip" href="#page-admin">Administration</a>
+                        <a class="sr-chip" href="#page-admin-critiques">Gérer les critiques</a>
+                        <a class="sr-chip" href="#page-admin-utilisateurs">Gérer les utilisateurs</a>
+                    </div>
+                    <section id="page-index" class="pb-5 mb-5 border-bottom border-secondary-subtle">
+                        <p class="small fw-bold text-uppercase text-muted-sr mb-3">
+                            <i class="bi bi-file-earmark-code"></i> index.html · Accueil
+                        </p>
+
+                        <section class="sr-hero mb-4">
+                            <p class="small fw-bold text-uppercase mb-1">Critiques d'albums</p>
+                            <h1 class="mb-2">Les dernières critiques</h1>
+                            <p class="text-muted-sr mb-0">Des avis sur les albums qui comptent, notés sur 10.</p>
+                        </section>
+
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                            <div class="sr-chips">
+                                <a class="sr-chip active" data-categorie="0" href="#">Tout</a>
+                                <a class="sr-chip" data-categorie="8" href="#">Classique</a>
+                                <a class="sr-chip" data-categorie="5" href="#">Électro</a>
+                                <a class="sr-chip" data-categorie="3" href="#">Jazz</a>
+                                <a class="sr-chip" data-categorie="7" href="#">Metal</a>
+                                <a class="sr-chip" data-categorie="4" href="#">Pop</a>
+                                <a class="sr-chip" data-categorie="6" href="#">R&amp;B / Soul</a>
+                                <a class="sr-chip" data-categorie="1" href="#">Rap</a>
+                                <a class="sr-chip" data-categorie="9" href="#">Reggae</a>
+                                <a class="sr-chip" data-categorie="2" href="#">Rock</a>
+                                <a class="sr-chip" data-categorie="10" href="#">Variété française</a>
+                            </div>
+
+                            <form method="get" id="filtres" class="d-flex flex-wrap gap-2">
+                                <input
+                                    type="search"
+                                    name="q"
+                                    id="filtre-recherche"
+                                    class="form-control form-control-sm sr-recherche"
+                                    placeholder="Album, artiste, critique…"
+                                    value=""
+                                />
+                                <select
+                                    name="categorie"
+                                    id="filtre-categorie"
+                                    class="form-select form-select-sm w-auto"
+                                >
+                                    <option value="0">Tous les genres</option>
+                                    <option value="8">Classique</option>
+                                    <option value="5">Électro</option>
+                                    <option value="3">Jazz</option>
+                                    <option value="7">Metal</option>
+                                    <option value="4">Pop</option>
+                                    <option value="6">R&amp;B / Soul</option>
+                                    <option value="1">Rap</option>
+                                    <option value="9">Reggae</option>
+                                    <option value="2">Rock</option>
+                                    <option value="10">Variété française</option>
+                                </select>
+                                <select name="note_min" id="filtre-note" class="form-select form-select-sm w-auto">
+                                    <option value="0">Toutes les notes</option>
+                                    <option value="5">5/10 et plus</option>
+                                    <option value="7">7/10 et plus</option>
+                                    <option value="8">8/10 et plus</option>
+                                    <option value="9">9/10 et plus</option>
+                                    <option value="10">10/10 uniquement</option>
+                                </select>
+                                <button type="submit" class="btn btn-sr btn-sm">Filtrer</button>
+                            </form>
+                        </div>
+
+                        <p id="aucun-resultat" class="text-muted-sr d-none">
+                            Aucune critique ne correspond à ces filtres.
+                        </p>
+
+                        <div class="row g-3" id="liste-critiques" data-complet="1">
+                            <div
+                                class="col-6 col-md-4 col-xl-3 col-xxl-2 carte-critique"
+                                data-note="9"
+                                data-categories="4,5"
+                                data-recherche="daft punk - random access memories vinylvibes"
+                            >
+                                <article class="card sr-carte position-relative card-epinglee">
+                                    <div
+                                        class="sr-pochette"
+                                        style="
+                                            background: linear-gradient(135deg, hsl(47, 65%, 45%), hsl(87, 70%, 22%));
+                                        "
+                                    >
+                                        <span class="sr-pochette-initiales">RA</span>
+                                        <span class="sr-pochette-artiste">Daft Punk</span>
+                                        <span class="sr-badge-epingle" title="Épinglée"
+                                            ><i class="bi bi-pin-angle-fill"></i
+                                        ></span>
+                                        <span class="sr-note-rond">9</span>
+                                    </div>
+
+                                    <h2 class="sr-carte-titre">
+                                        <a href="#page-critique-1" class="stretched-link">Random Access Memories</a>
+                                    </h2>
+                                    <p class="small text-muted-sr mb-2">Daft Punk · <span class="note">9/10</span></p>
+                                    <p class="sr-carte-extrait mb-2">
+                                        Un retour aux instruments live et au disco des années 70. Get Lucky a tout
+                                        écrasé, mais c&#039;est Touch et Giorgio by Morod…
+                                    </p>
+
+                                    <div
+                                        class="d-flex justify-content-between align-items-center small text-muted-sr mt-auto"
+                                    >
+                                        <span class="text-truncate">par vinylvibes · 02/11/2026</span>
+                                        <button type="button" class="btn-like text-nowrap ms-2" data-id="1">
+                                            <i class="bi bi-heart"></i>
+                                            <span class="nb-likes">3</span>
+                                        </button>
+                                    </div>
+                                    <div class="mt-2">
+                                        <span class="badge badge-categorie">Électro</span>
+                                        <span class="badge badge-categorie">Pop</span>
+                                    </div>
+                                </article>
+                            </div>
+                            <div
+                                class="col-6 col-md-4 col-xl-3 col-xxl-2 carte-critique"
+                                data-note="8"
+                                data-categories="9"
+                                data-recherche="bob marley &amp; the wailers - exodus beatcritic"
+                            >
+                                <article class="card sr-carte position-relative">
+                                    <div
+                                        class="sr-pochette"
+                                        style="
+                                            background: linear-gradient(135deg, hsl(16, 65%, 45%), hsl(56, 70%, 22%));
+                                        "
+                                    >
+                                        <span class="sr-pochette-initiales">E</span>
+                                        <span class="sr-pochette-artiste">Bob Marley &amp; The Wailers</span>
+                                        <span class="sr-note-rond">8</span>
+                                    </div>
+
+                                    <h2 class="sr-carte-titre">
+                                        <a href="#page-critique-8" class="stretched-link">Exodus</a>
+                                    </h2>
+                                    <p class="small text-muted-sr mb-2">
+                                        Bob Marley &amp; The Wailers · <span class="note">8/10</span>
+                                    </p>
+                                    <p class="sr-carte-extrait mb-2">
+                                        Une face politique, une face amoureuse : l&#039;album qui résume le mieux
+                                        Marley.
+                                    </p>
+
+                                    <div
+                                        class="d-flex justify-content-between align-items-center small text-muted-sr mt-auto"
+                                    >
+                                        <span class="text-truncate">par beatcritic · 03/12/2026</span>
+                                        <button type="button" class="btn-like text-nowrap ms-2" data-id="8">
+                                            <i class="bi bi-heart"></i>
+                                            <span class="nb-likes">0</span>
+                                        </button>
+                                    </div>
+                                    <div class="mt-2">
+                                        <span class="badge badge-categorie">Reggae</span>
+                                    </div>
+                                </article>
+                            </div>
+                            <div
+                                class="col-6 col-md-4 col-xl-3 col-xxl-2 carte-critique"
+                                data-note="9"
+                                data-categories="4,6"
+                                data-recherche="frank ocean - blonde vinylvibes"
+                            >
+                                <article class="card sr-carte position-relative">
+                                    <div
+                                        class="sr-pochette"
+                                        style="
+                                            background: linear-gradient(135deg, hsl(329, 65%, 45%), hsl(9, 70%, 22%));
+                                        "
+                                    >
+                                        <span class="sr-pochette-initiales">B</span>
+                                        <span class="sr-pochette-artiste">Frank Ocean</span>
+                                        <span class="sr-note-rond">9</span>
+                                    </div>
+
+                                    <h2 class="sr-carte-titre">
+                                        <a href="#page-critique-7" class="stretched-link">Blonde</a>
+                                    </h2>
+                                    <p class="small text-muted-sr mb-2">Frank Ocean · <span class="note">9/10</span></p>
+                                    <p class="sr-carte-extrait mb-2">
+                                        Minimaliste, intime, parfois déroutant. Nights coupe l&#039;album en deux de
+                                        façon géniale.
+                                    </p>
+
+                                    <div
+                                        class="d-flex justify-content-between align-items-center small text-muted-sr mt-auto"
+                                    >
+                                        <span class="text-truncate">par vinylvibes · 01/12/2026</span>
+                                        <button type="button" class="btn-like text-nowrap ms-2" data-id="7">
+                                            <i class="bi bi-heart"></i>
+                                            <span class="nb-likes">1</span>
+                                        </button>
+                                    </div>
+                                    <div class="mt-2">
+                                        <span class="badge badge-categorie">Pop</span>
+                                        <span class="badge badge-categorie">R&amp;B / Soul</span>
+                                    </div>
+                                </article>
+                            </div>
+                            <div
+                                class="col-6 col-md-4 col-xl-3 col-xxl-2 carte-critique"
+                                data-note="8"
+                                data-categories="2,7"
+                                data-recherche="metallica - master of puppets jazzlover"
+                            >
+                                <article class="card sr-carte position-relative">
+                                    <div
+                                        class="sr-pochette"
+                                        style="
+                                            background: linear-gradient(135deg, hsl(282, 65%, 45%), hsl(322, 70%, 22%));
+                                        "
+                                    >
+                                        <span class="sr-pochette-initiales">MO</span>
+                                        <span class="sr-pochette-artiste">Metallica</span>
+                                        <span class="sr-note-rond">8</span>
+                                    </div>
+
+                                    <h2 class="sr-carte-titre">
+                                        <a href="#page-critique-6" class="stretched-link">Master of Puppets</a>
+                                    </h2>
+                                    <p class="small text-muted-sr mb-2">Metallica · <span class="note">8/10</span></p>
+                                    <p class="sr-carte-extrait mb-2">
+                                        Riffs monumentaux et morceaux longs sans temps mort. Un classique du thrash
+                                        metal.
+                                    </p>
+
+                                    <div
+                                        class="d-flex justify-content-between align-items-center small text-muted-sr mt-auto"
+                                    >
+                                        <span class="text-truncate">par jazzlover · 20/11/2026</span>
+                                        <button type="button" class="btn-like text-nowrap ms-2" data-id="6">
+                                            <i class="bi bi-heart"></i>
+                                            <span class="nb-likes">0</span>
+                                        </button>
+                                    </div>
+                                    <div class="mt-2">
+                                        <span class="badge badge-categorie">Metal</span>
+                                        <span class="badge badge-categorie">Rock</span>
+                                    </div>
+                                </article>
+                            </div>
+                            <div
+                                class="col-6 col-md-4 col-xl-3 col-xxl-2 carte-critique"
+                                data-note="7"
+                                data-categories="4,5,10"
+                                data-recherche="stromae - multitude beatcritic"
+                            >
+                                <article class="card sr-carte position-relative">
+                                    <div
+                                        class="sr-pochette"
+                                        style="
+                                            background: linear-gradient(135deg, hsl(235, 65%, 45%), hsl(275, 70%, 22%));
+                                        "
+                                    >
+                                        <span class="sr-pochette-initiales">M</span>
+                                        <span class="sr-pochette-artiste">Stromae</span>
+                                        <span class="sr-note-rond">7</span>
+                                    </div>
+
+                                    <h2 class="sr-carte-titre">
+                                        <a href="#page-critique-5" class="stretched-link">Multitude</a>
+                                    </h2>
+                                    <p class="small text-muted-sr mb-2">Stromae · <span class="note">7/10</span></p>
+                                    <p class="sr-carte-extrait mb-2">
+                                        Plus de sonorités du monde, des textes toujours aussi justes. Un peu moins de
+                                        tubes que Racine carrée, mais plus cohére…
+                                    </p>
+
+                                    <div
+                                        class="d-flex justify-content-between align-items-center small text-muted-sr mt-auto"
+                                    >
+                                        <span class="text-truncate">par beatcritic · 15/11/2026</span>
+                                        <button type="button" class="btn-like text-nowrap ms-2" data-id="5">
+                                            <i class="bi bi-heart"></i>
+                                            <span class="nb-likes">0</span>
+                                        </button>
+                                    </div>
+                                    <div class="mt-2">
+                                        <span class="badge badge-categorie">Électro</span>
+                                        <span class="badge badge-categorie">Pop</span>
+                                        <span class="badge badge-categorie">Variété française</span>
+                                    </div>
+                                </article>
+                            </div>
+                            <div
+                                class="col-6 col-md-4 col-xl-3 col-xxl-2 carte-critique"
+                                data-note="9"
+                                data-categories="2"
+                                data-recherche="radiohead - ok computer vinylvibes"
+                            >
+                                <article class="card sr-carte position-relative">
+                                    <div
+                                        class="sr-pochette"
+                                        style="
+                                            background: linear-gradient(135deg, hsl(188, 65%, 45%), hsl(228, 70%, 22%));
+                                        "
+                                    >
+                                        <span class="sr-pochette-initiales">OC</span>
+                                        <span class="sr-pochette-artiste">Radiohead</span>
+                                        <span class="sr-note-rond">9</span>
+                                    </div>
+
+                                    <h2 class="sr-carte-titre">
+                                        <a href="#page-critique-4" class="stretched-link">OK Computer</a>
+                                    </h2>
+                                    <p class="small text-muted-sr mb-2">Radiohead · <span class="note">9/10</span></p>
+                                    <p class="sr-carte-extrait mb-2">
+                                        Guitares, angoisse technologique et mélodies imparables. Paranoid Android est un
+                                        sommet du rock des années 90.
+                                    </p>
+
+                                    <div
+                                        class="d-flex justify-content-between align-items-center small text-muted-sr mt-auto"
+                                    >
+                                        <span class="text-truncate">par vinylvibes · 10/11/2026</span>
+                                        <button type="button" class="btn-like text-nowrap ms-2" data-id="4">
+                                            <i class="bi bi-heart"></i>
+                                            <span class="nb-likes">1</span>
+                                        </button>
+                                    </div>
+                                    <div class="mt-2">
+                                        <span class="badge badge-categorie">Rock</span>
+                                    </div>
+                                </article>
+                            </div>
+                            <div
+                                class="col-6 col-md-4 col-xl-3 col-xxl-2 carte-critique"
+                                data-note="10"
+                                data-categories="3"
+                                data-recherche="miles davis - kind of blue jazzlover"
+                            >
+                                <article class="card sr-carte position-relative">
+                                    <div
+                                        class="sr-pochette"
+                                        style="
+                                            background: linear-gradient(135deg, hsl(141, 65%, 45%), hsl(181, 70%, 22%));
+                                        "
+                                    >
+                                        <span class="sr-pochette-initiales">KO</span>
+                                        <span class="sr-pochette-artiste">Miles Davis</span>
+                                        <span class="sr-note-rond">10</span>
+                                    </div>
+
+                                    <h2 class="sr-carte-titre">
+                                        <a href="#page-critique-3" class="stretched-link">Kind of Blue</a>
+                                    </h2>
+                                    <p class="small text-muted-sr mb-2">
+                                        Miles Davis · <span class="note">10/10</span>
+                                    </p>
+                                    <p class="sr-carte-extrait mb-2">
+                                        La porte d&#039;entrée idéale vers le jazz modal. So What et Blue in Green
+                                        restent d&#039;une modernité étonnante.
+                                    </p>
+
+                                    <div
+                                        class="d-flex justify-content-between align-items-center small text-muted-sr mt-auto"
+                                    >
+                                        <span class="text-truncate">par jazzlover · 08/11/2026</span>
+                                        <button type="button" class="btn-like text-nowrap ms-2" data-id="3">
+                                            <i class="bi bi-heart"></i>
+                                            <span class="nb-likes">1</span>
+                                        </button>
+                                    </div>
+                                    <div class="mt-2">
+                                        <span class="badge badge-categorie">Jazz</span>
+                                    </div>
+                                </article>
+                            </div>
+                            <div
+                                class="col-6 col-md-4 col-xl-3 col-xxl-2 carte-critique"
+                                data-note="10"
+                                data-categories="1,3"
+                                data-recherche="kendrick lamar - to pimp a butterfly beatcritic"
+                            >
+                                <article class="card sr-carte position-relative">
+                                    <div
+                                        class="sr-pochette"
+                                        style="
+                                            background: linear-gradient(135deg, hsl(94, 65%, 45%), hsl(134, 70%, 22%));
+                                        "
+                                    >
+                                        <span class="sr-pochette-initiales">TP</span>
+                                        <span class="sr-pochette-artiste">Kendrick Lamar</span>
+                                        <span class="sr-note-rond">10</span>
+                                    </div>
+
+                                    <h2 class="sr-carte-titre">
+                                        <a href="#page-critique-2" class="stretched-link">To Pimp a Butterfly</a>
+                                    </h2>
+                                    <p class="small text-muted-sr mb-2">
+                                        Kendrick Lamar · <span class="note">10/10</span>
+                                    </p>
+                                    <p class="sr-carte-extrait mb-2">
+                                        Jazz, funk et spoken word au service d&#039;un propos politique très fort.
+                                        Dense, exigeant, mais chaque écoute révèle quelqu…
+                                    </p>
+
+                                    <div
+                                        class="d-flex justify-content-between align-items-center small text-muted-sr mt-auto"
+                                    >
+                                        <span class="text-truncate">par beatcritic · 05/11/2026</span>
+                                        <button type="button" class="btn-like text-nowrap ms-2" data-id="2">
+                                            <i class="bi bi-heart"></i>
+                                            <span class="nb-likes">3</span>
+                                        </button>
+                                    </div>
+                                    <div class="mt-2">
+                                        <span class="badge badge-categorie">Jazz</span>
+                                        <span class="badge badge-categorie">Rap</span>
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </section>
+                    <section id="page-critique-1" class="pb-5 mb-5 border-bottom border-secondary-subtle">
+                        <p class="small fw-bold text-uppercase text-muted-sr mb-3">
+                            <i class="bi bi-file-earmark-code"></i> critique-1.html · Random Access Memories
+                        </p>
+
+                        <a class="sr-lien-discret small d-inline-block mb-4" href="#page-index">
+                            <i class="bi bi-chevron-left"></i> Toutes les critiques
+                        </a>
+
+                        <section class="sr-critique-entete mb-4">
+                            <div
+                                class="sr-pochette sr-pochette-grande mb-0"
+                                style="background: linear-gradient(135deg, hsl(47, 65%, 45%), hsl(87, 70%, 22%))"
+                            >
+                                <span class="sr-pochette-initiales">RA</span>
+                                <span class="sr-pochette-artiste">Daft Punk</span>
+                            </div>
+
+                            <div class="sr-critique-infos">
+                                <p class="small fw-bold text-uppercase mb-1">
+                                    Critique d'album ·
+                                    <span class="note"><i class="bi bi-pin-angle-fill"></i> Épinglée</span>
+                                </p>
+                                <h1 class="sr-critique-titre">Random Access Memories</h1>
+                                <p class="mb-3">
+                                    <span class="fw-bold">Daft Punk</span> ·
+                                    <span class="text-muted-sr">par vinylvibes · 02/11/2026</span>
+                                </p>
+                                <span class="badge badge-categorie">Électro</span>
+                                <span class="badge badge-categorie">Pop</span>
+                            </div>
+                        </section>
+
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                            <span class="sr-note-rond sr-note-fixe">9</span>
+                            <span class="text-muted-sr">sur 10</span>
+
+                            <button type="button" class="btn-like fs-5" data-id="1-critique-1">
+                                <i class="bi bi-heart"></i>
+                                <span class="nb-likes">3</span>
+                            </button>
+                        </div>
+
+                        <div class="d-flex gap-2 mb-4">
+                            <a class="btn btn-sr-contour btn-sm" href="#page-modifier"
+                                ><i class="bi bi-pencil"></i> Modifier</a
+                            >
+                            <form method="post" action="#" onsubmit="return confirm('Supprimer cette critique ?');">
+                                <input type="hidden" name="id" value="1" />
+                                <button type="submit" class="btn btn-sr-contour btn-sm">
+                                    <i class="bi bi-trash"></i> Supprimer
+                                </button>
+                            </form>
+                        </div>
+
+                        <article class="sr-critique-contenu">
+                            Un retour aux instruments live et au disco des années 70. Get Lucky a tout écrasé, mais
+                            c&#039;est Touch et Giorgio by Moroder qui montrent l&#039;ambition de l&#039;album.
+                        </article>
+                    </section>
+                    <section id="page-critique-2" class="pb-5 mb-5 border-bottom border-secondary-subtle">
+                        <p class="small fw-bold text-uppercase text-muted-sr mb-3">
+                            <i class="bi bi-file-earmark-code"></i> critique-2.html · To Pimp a Butterfly
+                        </p>
+
+                        <a class="sr-lien-discret small d-inline-block mb-4" href="#page-index">
+                            <i class="bi bi-chevron-left"></i> Toutes les critiques
+                        </a>
+
+                        <section class="sr-critique-entete mb-4">
+                            <div
+                                class="sr-pochette sr-pochette-grande mb-0"
+                                style="background: linear-gradient(135deg, hsl(94, 65%, 45%), hsl(134, 70%, 22%))"
+                            >
+                                <span class="sr-pochette-initiales">TP</span>
+                                <span class="sr-pochette-artiste">Kendrick Lamar</span>
+                            </div>
+
+                            <div class="sr-critique-infos">
+                                <p class="small fw-bold text-uppercase mb-1">Critique d'album</p>
+                                <h1 class="sr-critique-titre">To Pimp a Butterfly</h1>
+                                <p class="mb-3">
+                                    <span class="fw-bold">Kendrick Lamar</span> ·
+                                    <span class="text-muted-sr">par beatcritic · 05/11/2026</span>
+                                </p>
+                                <span class="badge badge-categorie">Jazz</span>
+                                <span class="badge badge-categorie">Rap</span>
+                            </div>
+                        </section>
+
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                            <span class="sr-note-rond sr-note-fixe">10</span>
+                            <span class="text-muted-sr">sur 10</span>
+
+                            <button type="button" class="btn-like fs-5" data-id="2-critique-2">
+                                <i class="bi bi-heart"></i>
+                                <span class="nb-likes">3</span>
+                            </button>
+                        </div>
+
+                        <div class="d-flex gap-2 mb-4">
+                            <a class="btn btn-sr-contour btn-sm" href="#page-modifier"
+                                ><i class="bi bi-pencil"></i> Modifier</a
+                            >
+                            <form method="post" action="#" onsubmit="return confirm('Supprimer cette critique ?');">
+                                <input type="hidden" name="id" value="2" />
+                                <button type="submit" class="btn btn-sr-contour btn-sm">
+                                    <i class="bi bi-trash"></i> Supprimer
+                                </button>
+                            </form>
+                        </div>
+
+                        <article class="sr-critique-contenu">
+                            Jazz, funk et spoken word au service d&#039;un propos politique très fort. Dense, exigeant,
+                            mais chaque écoute révèle quelque chose de nouveau.
+                        </article>
+                    </section>
+                    <section id="page-critique-3" class="pb-5 mb-5 border-bottom border-secondary-subtle">
+                        <p class="small fw-bold text-uppercase text-muted-sr mb-3">
+                            <i class="bi bi-file-earmark-code"></i> critique-3.html · Kind of Blue
+                        </p>
+
+                        <a class="sr-lien-discret small d-inline-block mb-4" href="#page-index">
+                            <i class="bi bi-chevron-left"></i> Toutes les critiques
+                        </a>
+
+                        <section class="sr-critique-entete mb-4">
+                            <div
+                                class="sr-pochette sr-pochette-grande mb-0"
+                                style="background: linear-gradient(135deg, hsl(141, 65%, 45%), hsl(181, 70%, 22%))"
+                            >
+                                <span class="sr-pochette-initiales">KO</span>
+                                <span class="sr-pochette-artiste">Miles Davis</span>
+                            </div>
+
+                            <div class="sr-critique-infos">
+                                <p class="small fw-bold text-uppercase mb-1">Critique d'album</p>
+                                <h1 class="sr-critique-titre">Kind of Blue</h1>
+                                <p class="mb-3">
+                                    <span class="fw-bold">Miles Davis</span> ·
+                                    <span class="text-muted-sr">par jazzlover · 08/11/2026</span>
+                                </p>
+                                <span class="badge badge-categorie">Jazz</span>
+                            </div>
+                        </section>
+
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                            <span class="sr-note-rond sr-note-fixe">10</span>
+                            <span class="text-muted-sr">sur 10</span>
+
+                            <button type="button" class="btn-like fs-5" data-id="3-critique-3">
+                                <i class="bi bi-heart"></i>
+                                <span class="nb-likes">1</span>
+                            </button>
+                        </div>
+
+                        <div class="d-flex gap-2 mb-4">
+                            <a class="btn btn-sr-contour btn-sm" href="#page-modifier"
+                                ><i class="bi bi-pencil"></i> Modifier</a
+                            >
+                            <form method="post" action="#" onsubmit="return confirm('Supprimer cette critique ?');">
+                                <input type="hidden" name="id" value="3" />
+                                <button type="submit" class="btn btn-sr-contour btn-sm">
+                                    <i class="bi bi-trash"></i> Supprimer
+                                </button>
+                            </form>
+                        </div>
+
+                        <article class="sr-critique-contenu">
+                            La porte d&#039;entrée idéale vers le jazz modal. So What et Blue in Green restent
+                            d&#039;une modernité étonnante.
+                        </article>
+                    </section>
+                    <section id="page-critique-4" class="pb-5 mb-5 border-bottom border-secondary-subtle">
+                        <p class="small fw-bold text-uppercase text-muted-sr mb-3">
+                            <i class="bi bi-file-earmark-code"></i> critique-4.html · OK Computer
+                        </p>
+
+                        <a class="sr-lien-discret small d-inline-block mb-4" href="#page-index">
+                            <i class="bi bi-chevron-left"></i> Toutes les critiques
+                        </a>
+
+                        <section class="sr-critique-entete mb-4">
+                            <div
+                                class="sr-pochette sr-pochette-grande mb-0"
+                                style="background: linear-gradient(135deg, hsl(188, 65%, 45%), hsl(228, 70%, 22%))"
+                            >
+                                <span class="sr-pochette-initiales">OC</span>
+                                <span class="sr-pochette-artiste">Radiohead</span>
+                            </div>
+
+                            <div class="sr-critique-infos">
+                                <p class="small fw-bold text-uppercase mb-1">Critique d'album</p>
+                                <h1 class="sr-critique-titre">OK Computer</h1>
+                                <p class="mb-3">
+                                    <span class="fw-bold">Radiohead</span> ·
+                                    <span class="text-muted-sr">par vinylvibes · 10/11/2026</span>
+                                </p>
+                                <span class="badge badge-categorie">Rock</span>
+                            </div>
+                        </section>
+
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                            <span class="sr-note-rond sr-note-fixe">9</span>
+                            <span class="text-muted-sr">sur 10</span>
+
+                            <button type="button" class="btn-like fs-5" data-id="4-critique-4">
+                                <i class="bi bi-heart"></i>
+                                <span class="nb-likes">1</span>
+                            </button>
+                        </div>
+
+                        <div class="d-flex gap-2 mb-4">
+                            <a class="btn btn-sr-contour btn-sm" href="#page-modifier"
+                                ><i class="bi bi-pencil"></i> Modifier</a
+                            >
+                            <form method="post" action="#" onsubmit="return confirm('Supprimer cette critique ?');">
+                                <input type="hidden" name="id" value="4" />
+                                <button type="submit" class="btn btn-sr-contour btn-sm">
+                                    <i class="bi bi-trash"></i> Supprimer
+                                </button>
+                            </form>
+                        </div>
+
+                        <article class="sr-critique-contenu">
+                            Guitares, angoisse technologique et mélodies imparables. Paranoid Android est un sommet du
+                            rock des années 90.
+                        </article>
+                    </section>
+                    <section id="page-critique-5" class="pb-5 mb-5 border-bottom border-secondary-subtle">
+                        <p class="small fw-bold text-uppercase text-muted-sr mb-3">
+                            <i class="bi bi-file-earmark-code"></i> critique-5.html · Multitude
+                        </p>
+
+                        <a class="sr-lien-discret small d-inline-block mb-4" href="#page-index">
+                            <i class="bi bi-chevron-left"></i> Toutes les critiques
+                        </a>
+
+                        <section class="sr-critique-entete mb-4">
+                            <div
+                                class="sr-pochette sr-pochette-grande mb-0"
+                                style="background: linear-gradient(135deg, hsl(235, 65%, 45%), hsl(275, 70%, 22%))"
+                            >
+                                <span class="sr-pochette-initiales">M</span>
+                                <span class="sr-pochette-artiste">Stromae</span>
+                            </div>
+
+                            <div class="sr-critique-infos">
+                                <p class="small fw-bold text-uppercase mb-1">Critique d'album</p>
+                                <h1 class="sr-critique-titre">Multitude</h1>
+                                <p class="mb-3">
+                                    <span class="fw-bold">Stromae</span> ·
+                                    <span class="text-muted-sr">par beatcritic · 15/11/2026</span>
+                                </p>
+                                <span class="badge badge-categorie">Électro</span>
+                                <span class="badge badge-categorie">Pop</span>
+                                <span class="badge badge-categorie">Variété française</span>
+                            </div>
+                        </section>
+
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                            <span class="sr-note-rond sr-note-fixe">7</span>
+                            <span class="text-muted-sr">sur 10</span>
+
+                            <button type="button" class="btn-like fs-5" data-id="5-critique-5">
+                                <i class="bi bi-heart"></i>
+                                <span class="nb-likes">0</span>
+                            </button>
+                        </div>
+
+                        <div class="d-flex gap-2 mb-4">
+                            <a class="btn btn-sr-contour btn-sm" href="#page-modifier"
+                                ><i class="bi bi-pencil"></i> Modifier</a
+                            >
+                            <form method="post" action="#" onsubmit="return confirm('Supprimer cette critique ?');">
+                                <input type="hidden" name="id" value="5" />
+                                <button type="submit" class="btn btn-sr-contour btn-sm">
+                                    <i class="bi bi-trash"></i> Supprimer
+                                </button>
+                            </form>
+                        </div>
+
+                        <article class="sr-critique-contenu">
+                            Plus de sonorités du monde, des textes toujours aussi justes. Un peu moins de tubes que
+                            Racine carrée, mais plus cohérent.
+                        </article>
+                    </section>
+                    <section id="page-critique-6" class="pb-5 mb-5 border-bottom border-secondary-subtle">
+                        <p class="small fw-bold text-uppercase text-muted-sr mb-3">
+                            <i class="bi bi-file-earmark-code"></i> critique-6.html · Master of Puppets
+                        </p>
+
+                        <a class="sr-lien-discret small d-inline-block mb-4" href="#page-index">
+                            <i class="bi bi-chevron-left"></i> Toutes les critiques
+                        </a>
+
+                        <section class="sr-critique-entete mb-4">
+                            <div
+                                class="sr-pochette sr-pochette-grande mb-0"
+                                style="background: linear-gradient(135deg, hsl(282, 65%, 45%), hsl(322, 70%, 22%))"
+                            >
+                                <span class="sr-pochette-initiales">MO</span>
+                                <span class="sr-pochette-artiste">Metallica</span>
+                            </div>
+
+                            <div class="sr-critique-infos">
+                                <p class="small fw-bold text-uppercase mb-1">Critique d'album</p>
+                                <h1 class="sr-critique-titre">Master of Puppets</h1>
+                                <p class="mb-3">
+                                    <span class="fw-bold">Metallica</span> ·
+                                    <span class="text-muted-sr">par jazzlover · 20/11/2026</span>
+                                </p>
+                                <span class="badge badge-categorie">Metal</span>
+                                <span class="badge badge-categorie">Rock</span>
+                            </div>
+                        </section>
+
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                            <span class="sr-note-rond sr-note-fixe">8</span>
+                            <span class="text-muted-sr">sur 10</span>
+
+                            <button type="button" class="btn-like fs-5" data-id="6-critique-6">
+                                <i class="bi bi-heart"></i>
+                                <span class="nb-likes">0</span>
+                            </button>
+                        </div>
+
+                        <div class="d-flex gap-2 mb-4">
+                            <a class="btn btn-sr-contour btn-sm" href="#page-modifier"
+                                ><i class="bi bi-pencil"></i> Modifier</a
+                            >
+                            <form method="post" action="#" onsubmit="return confirm('Supprimer cette critique ?');">
+                                <input type="hidden" name="id" value="6" />
+                                <button type="submit" class="btn btn-sr-contour btn-sm">
+                                    <i class="bi bi-trash"></i> Supprimer
+                                </button>
+                            </form>
+                        </div>
+
+                        <article class="sr-critique-contenu">
+                            Riffs monumentaux et morceaux longs sans temps mort. Un classique du thrash metal.
+                        </article>
+                    </section>
+                    <section id="page-critique-7" class="pb-5 mb-5 border-bottom border-secondary-subtle">
+                        <p class="small fw-bold text-uppercase text-muted-sr mb-3">
+                            <i class="bi bi-file-earmark-code"></i> critique-7.html · Blonde
+                        </p>
+
+                        <a class="sr-lien-discret small d-inline-block mb-4" href="#page-index">
+                            <i class="bi bi-chevron-left"></i> Toutes les critiques
+                        </a>
+
+                        <section class="sr-critique-entete mb-4">
+                            <div
+                                class="sr-pochette sr-pochette-grande mb-0"
+                                style="background: linear-gradient(135deg, hsl(329, 65%, 45%), hsl(9, 70%, 22%))"
+                            >
+                                <span class="sr-pochette-initiales">B</span>
+                                <span class="sr-pochette-artiste">Frank Ocean</span>
+                            </div>
+
+                            <div class="sr-critique-infos">
+                                <p class="small fw-bold text-uppercase mb-1">Critique d'album</p>
+                                <h1 class="sr-critique-titre">Blonde</h1>
+                                <p class="mb-3">
+                                    <span class="fw-bold">Frank Ocean</span> ·
+                                    <span class="text-muted-sr">par vinylvibes · 01/12/2026</span>
+                                </p>
+                                <span class="badge badge-categorie">Pop</span>
+                                <span class="badge badge-categorie">R&amp;B / Soul</span>
+                            </div>
+                        </section>
+
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                            <span class="sr-note-rond sr-note-fixe">9</span>
+                            <span class="text-muted-sr">sur 10</span>
+
+                            <button type="button" class="btn-like fs-5" data-id="7-critique-7">
+                                <i class="bi bi-heart"></i>
+                                <span class="nb-likes">1</span>
+                            </button>
+                        </div>
+
+                        <div class="d-flex gap-2 mb-4">
+                            <a class="btn btn-sr-contour btn-sm" href="#page-modifier"
+                                ><i class="bi bi-pencil"></i> Modifier</a
+                            >
+                            <form method="post" action="#" onsubmit="return confirm('Supprimer cette critique ?');">
+                                <input type="hidden" name="id" value="7" />
+                                <button type="submit" class="btn btn-sr-contour btn-sm">
+                                    <i class="bi bi-trash"></i> Supprimer
+                                </button>
+                            </form>
+                        </div>
+
+                        <article class="sr-critique-contenu">
+                            Minimaliste, intime, parfois déroutant. Nights coupe l&#039;album en deux de façon géniale.
+                        </article>
+                    </section>
+                    <section id="page-critique-8" class="pb-5 mb-5 border-bottom border-secondary-subtle">
+                        <p class="small fw-bold text-uppercase text-muted-sr mb-3">
+                            <i class="bi bi-file-earmark-code"></i> critique-8.html · Exodus
+                        </p>
+
+                        <a class="sr-lien-discret small d-inline-block mb-4" href="#page-index">
+                            <i class="bi bi-chevron-left"></i> Toutes les critiques
+                        </a>
+
+                        <section class="sr-critique-entete mb-4">
+                            <div
+                                class="sr-pochette sr-pochette-grande mb-0"
+                                style="background: linear-gradient(135deg, hsl(16, 65%, 45%), hsl(56, 70%, 22%))"
+                            >
+                                <span class="sr-pochette-initiales">E</span>
+                                <span class="sr-pochette-artiste">Bob Marley &amp; The Wailers</span>
+                            </div>
+
+                            <div class="sr-critique-infos">
+                                <p class="small fw-bold text-uppercase mb-1">Critique d'album</p>
+                                <h1 class="sr-critique-titre">Exodus</h1>
+                                <p class="mb-3">
+                                    <span class="fw-bold">Bob Marley &amp; The Wailers</span> ·
+                                    <span class="text-muted-sr">par beatcritic · 03/12/2026</span>
+                                </p>
+                                <span class="badge badge-categorie">Reggae</span>
+                            </div>
+                        </section>
+
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                            <span class="sr-note-rond sr-note-fixe">8</span>
+                            <span class="text-muted-sr">sur 10</span>
+
+                            <button type="button" class="btn-like fs-5" data-id="8-critique-8">
+                                <i class="bi bi-heart"></i>
+                                <span class="nb-likes">0</span>
+                            </button>
+                        </div>
+
+                        <div class="d-flex gap-2 mb-4">
+                            <a class="btn btn-sr-contour btn-sm" href="#page-modifier"
+                                ><i class="bi bi-pencil"></i> Modifier</a
+                            >
+                            <form method="post" action="#" onsubmit="return confirm('Supprimer cette critique ?');">
+                                <input type="hidden" name="id" value="8" />
+                                <button type="submit" class="btn btn-sr-contour btn-sm">
+                                    <i class="bi bi-trash"></i> Supprimer
+                                </button>
+                            </form>
+                        </div>
+
+                        <article class="sr-critique-contenu">
+                            Une face politique, une face amoureuse : l&#039;album qui résume le mieux Marley.
+                        </article>
+                    </section>
+                    <section id="page-connexion" class="pb-5 mb-5 border-bottom border-secondary-subtle">
+                        <p class="small fw-bold text-uppercase text-muted-sr mb-3">
+                            <i class="bi bi-file-earmark-code"></i> connexion.html · Connexion
+                        </p>
+
+                        <div class="row justify-content-center">
+                            <div class="col-md-8 col-lg-6 col-xl-4 pt-4">
+                                <h1 class="h2 mb-4 text-center">Connexion</h1>
+
+                                <form method="post" action="#" class="sr-formulaire">
+                                    <div class="mb-3">
+                                        <label for="identifiant-connexion" class="form-label">Pseudo ou email</label>
+                                        <input
+                                            type="text"
+                                            id="identifiant-connexion"
+                                            name="identifiant"
+                                            class="form-control"
+                                            value=""
+                                            required
+                                        />
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="password-connexion" class="form-label">Mot de passe</label>
+                                        <input
+                                            type="password"
+                                            id="password-connexion"
+                                            name="password"
+                                            class="form-control"
+                                            required
+                                        />
+                                    </div>
+                                    <button type="submit" class="btn btn-sr w-100">Se connecter</button>
+                                </form>
+
+                                <p class="mt-3 text-muted-sr small text-center">
+                                    Pas encore de compte ? <a href="#page-inscription">Créer un compte</a>
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+                    <section id="page-inscription" class="pb-5 mb-5 border-bottom border-secondary-subtle">
+                        <p class="small fw-bold text-uppercase text-muted-sr mb-3">
+                            <i class="bi bi-file-earmark-code"></i> inscription.html · Inscription
+                        </p>
+
+                        <div class="row justify-content-center">
+                            <div class="col-md-8 col-lg-6 col-xl-4 pt-4">
+                                <h1 class="h2 mb-4 text-center">Créer un compte</h1>
+
+                                <form method="post" action="#" class="sr-formulaire">
+                                    <div class="mb-3">
+                                        <label for="pseudo-inscription" class="form-label">Pseudo</label>
+                                        <input
+                                            type="text"
+                                            id="pseudo-inscription"
+                                            name="pseudo"
+                                            class="form-control"
+                                            value=""
+                                            minlength="3"
+                                            maxlength="50"
+                                            required
+                                        />
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="email-inscription" class="form-label">Email</label>
+                                        <input
+                                            type="email"
+                                            id="email-inscription"
+                                            name="email"
+                                            class="form-control"
+                                            value=""
+                                            maxlength="150"
+                                            required
+                                        />
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="password-inscription" class="form-label"
+                                            >Mot de passe (8 caractères minimum)</label
+                                        >
+                                        <input
+                                            type="password"
+                                            id="password-inscription"
+                                            name="password"
+                                            class="form-control"
+                                            minlength="8"
+                                            required
+                                        />
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="confirmation-inscription" class="form-label"
+                                            >Confirmer le mot de passe</label
+                                        >
+                                        <input
+                                            type="password"
+                                            id="confirmation-inscription"
+                                            name="confirmation"
+                                            class="form-control"
+                                            minlength="8"
+                                            required
+                                        />
+                                    </div>
+                                    <button type="submit" class="btn btn-sr w-100">Créer mon compte</button>
+                                </form>
+
+                                <p class="mt-3 text-muted-sr small text-center">
+                                    Déjà inscrit ? <a href="#page-connexion">Se connecter</a>
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+                    <section id="page-dashboard" class="pb-5 mb-5 border-bottom border-secondary-subtle">
+                        <p class="small fw-bold text-uppercase text-muted-sr mb-3">
+                            <i class="bi bi-file-earmark-code"></i> dashboard.html · Tableau de bord
+                        </p>
+
+                        <section class="sr-hero d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+                            <div>
+                                <p class="small fw-bold text-uppercase mb-1">Espace critique</p>
+                                <h1 class="mb-0">Salut vinylvibes</h1>
+                            </div>
+                            <a class="btn btn-sr" href="#page-creer"><i class="bi bi-plus-lg"></i> Nouvelle critique</a>
+                        </section>
+
+                        <div class="row g-3 mb-5">
+                            <div class="col-6 col-lg-3">
+                                <div class="sr-stat"><span class="sr-stat-chiffre">3</span>critiques publiées</div>
+                            </div>
+                            <div class="col-6 col-lg-3">
+                                <div class="sr-stat"><span class="sr-stat-chiffre">5</span>likes reçus</div>
+                            </div>
+                            <div class="col-6 col-lg-3">
+                                <div class="sr-stat"><span class="sr-stat-chiffre">9,0</span>note moyenne</div>
+                            </div>
+                            <div class="col-6 col-lg-3">
+                                <div class="sr-stat"><span class="sr-stat-chiffre">1</span>critiques likées</div>
+                            </div>
+                        </div>
+
+                        <h2 class="h4 mb-3">Mes critiques</h2>
+
+                        <div class="sr-liste mb-5">
+                            <div class="sr-ligne">
+                                <span class="sr-ligne-numero">1</span>
+                                <span
+                                    class="sr-mini-pochette"
+                                    style="background: linear-gradient(135deg, hsl(329, 65%, 45%), hsl(9, 70%, 22%))"
+                                    >B</span
+                                >
+                                <div class="sr-ligne-titre">
+                                    <a href="#page-critique-7" class="fw-bold">Blonde</a>
+                                    <div class="small text-muted-sr">Frank Ocean</div>
+                                </div>
+                                <span class="d-none d-md-inline text-muted-sr small">01/12/2026</span>
+                                <span class="note">9/10</span>
+                                <span class="text-muted-sr small text-nowrap"><i class="bi bi-heart-fill"></i> 1</span>
+                                <div class="d-flex gap-1">
+                                    <a class="btn sr-btn-icone" href="#page-modifier" title="Modifier"
+                                        ><i class="bi bi-pencil"></i
+                                    ></a>
+                                    <form
+                                        method="post"
+                                        action="#"
+                                        onsubmit="return confirm('Supprimer cette critique ?');"
+                                    >
+                                        <input type="hidden" name="id" value="7" />
+                                        <button type="submit" class="btn sr-btn-icone sr-btn-danger" title="Supprimer">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                            <div class="sr-ligne">
+                                <span class="sr-ligne-numero">2</span>
+                                <span
+                                    class="sr-mini-pochette"
+                                    style="background: linear-gradient(135deg, hsl(188, 65%, 45%), hsl(228, 70%, 22%))"
+                                    >OC</span
+                                >
+                                <div class="sr-ligne-titre">
+                                    <a href="#page-critique-4" class="fw-bold">OK Computer</a>
+                                    <div class="small text-muted-sr">Radiohead</div>
+                                </div>
+                                <span class="d-none d-md-inline text-muted-sr small">10/11/2026</span>
+                                <span class="note">9/10</span>
+                                <span class="text-muted-sr small text-nowrap"><i class="bi bi-heart-fill"></i> 1</span>
+                                <div class="d-flex gap-1">
+                                    <a class="btn sr-btn-icone" href="#page-modifier" title="Modifier"
+                                        ><i class="bi bi-pencil"></i
+                                    ></a>
+                                    <form
+                                        method="post"
+                                        action="#"
+                                        onsubmit="return confirm('Supprimer cette critique ?');"
+                                    >
+                                        <input type="hidden" name="id" value="4" />
+                                        <button type="submit" class="btn sr-btn-icone sr-btn-danger" title="Supprimer">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                            <div class="sr-ligne">
+                                <span class="sr-ligne-numero">3</span>
+                                <span
+                                    class="sr-mini-pochette"
+                                    style="background: linear-gradient(135deg, hsl(47, 65%, 45%), hsl(87, 70%, 22%))"
+                                    >RA</span
+                                >
+                                <div class="sr-ligne-titre">
+                                    <a href="#page-critique-1" class="fw-bold">Random Access Memories</a>
+                                    <i class="bi bi-pin-angle-fill note" title="Épinglée"></i>
+                                    <div class="small text-muted-sr">Daft Punk</div>
+                                </div>
+                                <span class="d-none d-md-inline text-muted-sr small">02/11/2026</span>
+                                <span class="note">9/10</span>
+                                <span class="text-muted-sr small text-nowrap"><i class="bi bi-heart-fill"></i> 3</span>
+                                <div class="d-flex gap-1">
+                                    <a class="btn sr-btn-icone" href="#page-modifier" title="Modifier"
+                                        ><i class="bi bi-pencil"></i
+                                    ></a>
+                                    <form
+                                        method="post"
+                                        action="#"
+                                        onsubmit="return confirm('Supprimer cette critique ?');"
+                                    >
+                                        <input type="hidden" name="id" value="1" />
+                                        <button type="submit" class="btn sr-btn-icone sr-btn-danger" title="Supprimer">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h2 class="h4 mb-3">Critiques que j'ai likées</h2>
+
+                        <div class="sr-liste">
+                            <div class="sr-ligne">
+                                <span
+                                    class="sr-mini-pochette"
+                                    style="background: linear-gradient(135deg, hsl(94, 65%, 45%), hsl(134, 70%, 22%))"
+                                    >TP</span
+                                >
+                                <div class="sr-ligne-titre">
+                                    <a href="#page-critique-2" class="fw-bold">To Pimp a Butterfly</a>
+                                    <div class="small text-muted-sr">Kendrick Lamar · par beatcritic</div>
+                                </div>
+                                <span class="note">10/10</span>
+                            </div>
+                        </div>
+                    </section>
+                    <section id="page-creer" class="pb-5 mb-5 border-bottom border-secondary-subtle">
+                        <p class="small fw-bold text-uppercase text-muted-sr mb-3">
+                            <i class="bi bi-file-earmark-code"></i> creer.html · Nouvelle critique
+                        </p>
+
+                        <div class="sr-largeur-form">
+                            <h1 class="h2 mb-4">Nouvelle critique</h1>
+
+                            <form method="post" action="#" class="sr-formulaire">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="artiste-creer" class="form-label">Artiste</label>
+                                        <input
+                                            type="text"
+                                            id="artiste-creer"
+                                            name="artiste"
+                                            class="form-control"
+                                            maxlength="70"
+                                            value=""
+                                            placeholder="Daft Punk"
+                                            required
+                                        />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="album-creer" class="form-label">Album</label>
+                                        <input
+                                            type="text"
+                                            id="album-creer"
+                                            name="album"
+                                            class="form-control"
+                                            maxlength="70"
+                                            value=""
+                                            placeholder="Random Access Memories"
+                                            required
+                                        />
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <label for="note-creer" class="form-label">Note sur 10</label>
+                                        <input
+                                            type="number"
+                                            id="note-creer"
+                                            name="note"
+                                            class="form-control"
+                                            min="0"
+                                            max="10"
+                                            value=""
+                                            required
+                                        />
+                                    </div>
+
+                                    <div class="col-12">
+                                        <span class="form-label d-block">Genres</span>
+                                        <div class="sr-chips">
+                                            <input
+                                                type="checkbox"
+                                                class="btn-check"
+                                                name="categories[]"
+                                                autocomplete="off"
+                                                id="cat-8-creer"
+                                                value="8"
+                                            />
+                                            <label class="sr-chip sr-chip-case" for="cat-8-creer">Classique</label>
+                                            <input
+                                                type="checkbox"
+                                                class="btn-check"
+                                                name="categories[]"
+                                                autocomplete="off"
+                                                id="cat-5-creer"
+                                                value="5"
+                                            />
+                                            <label class="sr-chip sr-chip-case" for="cat-5-creer">Électro</label>
+                                            <input
+                                                type="checkbox"
+                                                class="btn-check"
+                                                name="categories[]"
+                                                autocomplete="off"
+                                                id="cat-3-creer"
+                                                value="3"
+                                            />
+                                            <label class="sr-chip sr-chip-case" for="cat-3-creer">Jazz</label>
+                                            <input
+                                                type="checkbox"
+                                                class="btn-check"
+                                                name="categories[]"
+                                                autocomplete="off"
+                                                id="cat-7-creer"
+                                                value="7"
+                                            />
+                                            <label class="sr-chip sr-chip-case" for="cat-7-creer">Metal</label>
+                                            <input
+                                                type="checkbox"
+                                                class="btn-check"
+                                                name="categories[]"
+                                                autocomplete="off"
+                                                id="cat-4-creer"
+                                                value="4"
+                                            />
+                                            <label class="sr-chip sr-chip-case" for="cat-4-creer">Pop</label>
+                                            <input
+                                                type="checkbox"
+                                                class="btn-check"
+                                                name="categories[]"
+                                                autocomplete="off"
+                                                id="cat-6-creer"
+                                                value="6"
+                                            />
+                                            <label class="sr-chip sr-chip-case" for="cat-6-creer">R&amp;B / Soul</label>
+                                            <input
+                                                type="checkbox"
+                                                class="btn-check"
+                                                name="categories[]"
+                                                autocomplete="off"
+                                                id="cat-1-creer"
+                                                value="1"
+                                            />
+                                            <label class="sr-chip sr-chip-case" for="cat-1-creer">Rap</label>
+                                            <input
+                                                type="checkbox"
+                                                class="btn-check"
+                                                name="categories[]"
+                                                autocomplete="off"
+                                                id="cat-9-creer"
+                                                value="9"
+                                            />
+                                            <label class="sr-chip sr-chip-case" for="cat-9-creer">Reggae</label>
+                                            <input
+                                                type="checkbox"
+                                                class="btn-check"
+                                                name="categories[]"
+                                                autocomplete="off"
+                                                id="cat-2-creer"
+                                                value="2"
+                                            />
+                                            <label class="sr-chip sr-chip-case" for="cat-2-creer">Rock</label>
+                                            <input
+                                                type="checkbox"
+                                                class="btn-check"
+                                                name="categories[]"
+                                                autocomplete="off"
+                                                id="cat-10-creer"
+                                                value="10"
+                                            />
+                                            <label class="sr-chip sr-chip-case" for="cat-10-creer"
+                                                >Variété française</label
+                                            >
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <label for="contenu-creer" class="form-label">Ta critique</label>
+                                        <textarea
+                                            id="contenu-creer"
+                                            name="contenu"
+                                            class="form-control"
+                                            rows="9"
+                                            minlength="20"
+                                            required
+                                        ></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex gap-2 mt-4">
+                                    <button type="submit" class="btn btn-sr">Publier</button>
+                                    <a class="btn btn-sr-contour" href="#page-dashboard">Annuler</a>
+                                </div>
+                            </form>
+                        </div>
+                    </section>
+                    <section id="page-modifier" class="pb-5 mb-5 border-bottom border-secondary-subtle">
+                        <p class="small fw-bold text-uppercase text-muted-sr mb-3">
+                            <i class="bi bi-file-earmark-code"></i> modifier.html · Modifier une critique
+                        </p>
+
+                        <div class="sr-largeur-form">
+                            <h1 class="h2 mb-4">Modifier la critique</h1>
+
+                            <form method="post" action="#" class="sr-formulaire">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="artiste-modifier" class="form-label">Artiste</label>
+                                        <input
+                                            type="text"
+                                            id="artiste-modifier"
+                                            name="artiste"
+                                            class="form-control"
+                                            maxlength="70"
+                                            value="Daft Punk"
+                                            placeholder="Daft Punk"
+                                            required
+                                        />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="album-modifier" class="form-label">Album</label>
+                                        <input
+                                            type="text"
+                                            id="album-modifier"
+                                            name="album"
+                                            class="form-control"
+                                            maxlength="70"
+                                            value="Random Access Memories"
+                                            placeholder="Random Access Memories"
+                                            required
+                                        />
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <label for="note-modifier" class="form-label">Note sur 10</label>
+                                        <input
+                                            type="number"
+                                            id="note-modifier"
+                                            name="note"
+                                            class="form-control"
+                                            min="0"
+                                            max="10"
+                                            value="9"
+                                            required
+                                        />
+                                    </div>
+
+                                    <div class="col-12">
+                                        <span class="form-label d-block">Genres</span>
+                                        <div class="sr-chips">
+                                            <input
+                                                type="checkbox"
+                                                class="btn-check"
+                                                name="categories[]"
+                                                autocomplete="off"
+                                                id="cat-8-modifier"
+                                                value="8"
+                                            />
+                                            <label class="sr-chip sr-chip-case" for="cat-8-modifier">Classique</label>
+                                            <input
+                                                type="checkbox"
+                                                class="btn-check"
+                                                name="categories[]"
+                                                autocomplete="off"
+                                                id="cat-5-modifier"
+                                                value="5"
+                                                checked
+                                            />
+                                            <label class="sr-chip sr-chip-case" for="cat-5-modifier">Électro</label>
+                                            <input
+                                                type="checkbox"
+                                                class="btn-check"
+                                                name="categories[]"
+                                                autocomplete="off"
+                                                id="cat-3-modifier"
+                                                value="3"
+                                            />
+                                            <label class="sr-chip sr-chip-case" for="cat-3-modifier">Jazz</label>
+                                            <input
+                                                type="checkbox"
+                                                class="btn-check"
+                                                name="categories[]"
+                                                autocomplete="off"
+                                                id="cat-7-modifier"
+                                                value="7"
+                                            />
+                                            <label class="sr-chip sr-chip-case" for="cat-7-modifier">Metal</label>
+                                            <input
+                                                type="checkbox"
+                                                class="btn-check"
+                                                name="categories[]"
+                                                autocomplete="off"
+                                                id="cat-4-modifier"
+                                                value="4"
+                                                checked
+                                            />
+                                            <label class="sr-chip sr-chip-case" for="cat-4-modifier">Pop</label>
+                                            <input
+                                                type="checkbox"
+                                                class="btn-check"
+                                                name="categories[]"
+                                                autocomplete="off"
+                                                id="cat-6-modifier"
+                                                value="6"
+                                            />
+                                            <label class="sr-chip sr-chip-case" for="cat-6-modifier"
+                                                >R&amp;B / Soul</label
+                                            >
+                                            <input
+                                                type="checkbox"
+                                                class="btn-check"
+                                                name="categories[]"
+                                                autocomplete="off"
+                                                id="cat-1-modifier"
+                                                value="1"
+                                            />
+                                            <label class="sr-chip sr-chip-case" for="cat-1-modifier">Rap</label>
+                                            <input
+                                                type="checkbox"
+                                                class="btn-check"
+                                                name="categories[]"
+                                                autocomplete="off"
+                                                id="cat-9-modifier"
+                                                value="9"
+                                            />
+                                            <label class="sr-chip sr-chip-case" for="cat-9-modifier">Reggae</label>
+                                            <input
+                                                type="checkbox"
+                                                class="btn-check"
+                                                name="categories[]"
+                                                autocomplete="off"
+                                                id="cat-2-modifier"
+                                                value="2"
+                                            />
+                                            <label class="sr-chip sr-chip-case" for="cat-2-modifier">Rock</label>
+                                            <input
+                                                type="checkbox"
+                                                class="btn-check"
+                                                name="categories[]"
+                                                autocomplete="off"
+                                                id="cat-10-modifier"
+                                                value="10"
+                                            />
+                                            <label class="sr-chip sr-chip-case" for="cat-10-modifier"
+                                                >Variété française</label
+                                            >
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <label for="contenu-modifier" class="form-label">Ta critique</label>
+                                        <textarea
+                                            id="contenu-modifier"
+                                            name="contenu"
+                                            class="form-control"
+                                            rows="9"
+                                            minlength="20"
+                                            required
+                                        >
+Un retour aux instruments live et au disco des années 70. Get Lucky a tout écrasé, mais c&#039;est Touch et Giorgio by Moroder qui montrent l&#039;ambition de l&#039;album.</textarea>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex gap-2 mt-4">
+                                    <button type="submit" class="btn btn-sr">Enregistrer</button>
+                                    <a class="btn btn-sr-contour" href="#page-dashboard">Annuler</a>
+                                </div>
+                            </form>
+                        </div>
+                    </section>
+                    <section id="page-admin" class="pb-5 mb-5 border-bottom border-secondary-subtle">
+                        <p class="small fw-bold text-uppercase text-muted-sr mb-3">
+                            <i class="bi bi-file-earmark-code"></i> admin.html · Administration
+                        </p>
+
+                        <section class="sr-hero mb-4">
+                            <p class="small fw-bold text-uppercase mb-1">Espace administrateur</p>
+                            <h1 class="mb-0">Administration</h1>
+                        </section>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-6 col-lg-3">
+                                <div class="sr-stat"><span class="sr-stat-chiffre">6</span>utilisateurs</div>
+                            </div>
+                            <div class="col-6 col-lg-3">
+                                <div class="sr-stat"><span class="sr-stat-chiffre">8</span>critiques</div>
+                            </div>
+                            <div class="col-6 col-lg-3">
+                                <div class="sr-stat"><span class="sr-stat-chiffre">9</span>likes</div>
+                            </div>
+                            <div class="col-6 col-lg-3">
+                                <div class="sr-stat"><span class="sr-stat-chiffre">1</span>critiques épinglées</div>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-5">
+                            <div class="col-md-6">
+                                <a class="sr-tuile" href="#page-admin-critiques">
+                                    <i class="bi bi-journal-text"></i>
+                                    <h2 class="h5 mt-2 mb-1">Gérer les critiques</h2>
+                                    <p class="text-muted-sr mb-0 small">
+                                        Modifier, supprimer ou épingler n'importe quelle critique.
+                                    </p>
+                                </a>
+                            </div>
+                            <div class="col-md-6">
+                                <a class="sr-tuile" href="#page-admin-utilisateurs">
+                                    <i class="bi bi-people-fill"></i>
+                                    <h2 class="h5 mt-2 mb-1">Gérer les utilisateurs</h2>
+                                    <p class="text-muted-sr mb-0 small">Changer les rôles ou supprimer un compte.</p>
+                                </a>
+                            </div>
+                        </div>
+
+                        <h2 class="h4 mb-3">Dernières critiques publiées</h2>
+                        <div class="sr-liste">
+                            <div class="sr-ligne">
+                                <span
+                                    class="sr-mini-pochette"
+                                    style="background: linear-gradient(135deg, hsl(16, 65%, 45%), hsl(56, 70%, 22%))"
+                                    >E</span
+                                >
+                                <div class="sr-ligne-titre">
+                                    <a href="#page-critique-8" class="fw-bold">Exodus</a>
+                                    <div class="small text-muted-sr">Bob Marley &amp; The Wailers · par beatcritic</div>
+                                </div>
+                                <span class="d-none d-md-inline text-muted-sr small">03/12/2026</span>
+                                <span class="note">8/10</span>
+                            </div>
+                            <div class="sr-ligne">
+                                <span
+                                    class="sr-mini-pochette"
+                                    style="background: linear-gradient(135deg, hsl(329, 65%, 45%), hsl(9, 70%, 22%))"
+                                    >B</span
+                                >
+                                <div class="sr-ligne-titre">
+                                    <a href="#page-critique-7" class="fw-bold">Blonde</a>
+                                    <div class="small text-muted-sr">Frank Ocean · par vinylvibes</div>
+                                </div>
+                                <span class="d-none d-md-inline text-muted-sr small">01/12/2026</span>
+                                <span class="note">9/10</span>
+                            </div>
+                            <div class="sr-ligne">
+                                <span
+                                    class="sr-mini-pochette"
+                                    style="background: linear-gradient(135deg, hsl(282, 65%, 45%), hsl(322, 70%, 22%))"
+                                    >MO</span
+                                >
+                                <div class="sr-ligne-titre">
+                                    <a href="#page-critique-6" class="fw-bold">Master of Puppets</a>
+                                    <div class="small text-muted-sr">Metallica · par jazzlover</div>
+                                </div>
+                                <span class="d-none d-md-inline text-muted-sr small">20/11/2026</span>
+                                <span class="note">8/10</span>
+                            </div>
+                            <div class="sr-ligne">
+                                <span
+                                    class="sr-mini-pochette"
+                                    style="background: linear-gradient(135deg, hsl(235, 65%, 45%), hsl(275, 70%, 22%))"
+                                    >M</span
+                                >
+                                <div class="sr-ligne-titre">
+                                    <a href="#page-critique-5" class="fw-bold">Multitude</a>
+                                    <div class="small text-muted-sr">Stromae · par beatcritic</div>
+                                </div>
+                                <span class="d-none d-md-inline text-muted-sr small">15/11/2026</span>
+                                <span class="note">7/10</span>
+                            </div>
+                            <div class="sr-ligne">
+                                <span
+                                    class="sr-mini-pochette"
+                                    style="background: linear-gradient(135deg, hsl(188, 65%, 45%), hsl(228, 70%, 22%))"
+                                    >OC</span
+                                >
+                                <div class="sr-ligne-titre">
+                                    <a href="#page-critique-4" class="fw-bold">OK Computer</a>
+                                    <div class="small text-muted-sr">Radiohead · par vinylvibes</div>
+                                </div>
+                                <span class="d-none d-md-inline text-muted-sr small">10/11/2026</span>
+                                <span class="note">9/10</span>
+                            </div>
+                        </div>
+                    </section>
+                    <section id="page-admin-critiques" class="pb-5 mb-5 border-bottom border-secondary-subtle">
+                        <p class="small fw-bold text-uppercase text-muted-sr mb-3">
+                            <i class="bi bi-file-earmark-code"></i> admin-critiques.html · Gérer les critiques
+                        </p>
+
+                        <a class="sr-lien-discret small d-inline-block mb-3" href="#page-admin">
+                            <i class="bi bi-chevron-left"></i> Administration
+                        </a>
+                        <h1 class="h2 mb-4">Gérer les critiques</h1>
+
+                        <div class="table-responsive">
+                            <table class="table table-sr table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Album</th>
+                                        <th>Auteur</th>
+                                        <th>Note</th>
+                                        <th>Likes</th>
+                                        <th>Date</th>
+                                        <th class="text-end">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center gap-3">
+                                                <span
+                                                    class="sr-mini-pochette"
+                                                    style="
+                                                        background: linear-gradient(
+                                                            135deg,
+                                                            hsl(47, 65%, 45%),
+                                                            hsl(87, 70%, 22%)
+                                                        );
+                                                    "
+                                                    >RA</span
+                                                >
+                                                <div>
+                                                    <a href="#page-critique-1" class="fw-bold"
+                                                        >Random Access Memories</a
+                                                    >
+                                                    <i class="bi bi-pin-angle-fill note" title="Épinglée"></i>
+                                                    <div class="small text-muted-sr">Daft Punk</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>vinylvibes</td>
+                                        <td class="note">9/10</td>
+                                        <td>3</td>
+                                        <td class="text-muted-sr">02/11/2026</td>
+                                        <td>
+                                            <div class="d-flex justify-content-end gap-1">
+                                                <form method="post" action="#">
+                                                    <input type="hidden" name="id" value="1" />
+                                                    <button
+                                                        type="submit"
+                                                        class="btn sr-btn-icone actif"
+                                                        title="Désépingler"
+                                                    >
+                                                        <i class="bi bi-pin-angle-fill"></i>
+                                                    </button>
+                                                </form>
+                                                <a class="btn sr-btn-icone" href="#page-modifier" title="Modifier"
+                                                    ><i class="bi bi-pencil"></i
+                                                ></a>
+                                                <form
+                                                    method="post"
+                                                    action="#"
+                                                    onsubmit="return confirm('Supprimer cette critique ?');"
+                                                >
+                                                    <input type="hidden" name="id" value="1" />
+                                                    <input type="hidden" name="retour" value="admin" />
+                                                    <button
+                                                        type="submit"
+                                                        class="btn sr-btn-icone sr-btn-danger"
+                                                        title="Supprimer"
+                                                    >
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center gap-3">
+                                                <span
+                                                    class="sr-mini-pochette"
+                                                    style="
+                                                        background: linear-gradient(
+                                                            135deg,
+                                                            hsl(16, 65%, 45%),
+                                                            hsl(56, 70%, 22%)
+                                                        );
+                                                    "
+                                                    >E</span
+                                                >
+                                                <div>
+                                                    <a href="#page-critique-8" class="fw-bold">Exodus</a>
+                                                    <div class="small text-muted-sr">Bob Marley &amp; The Wailers</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>beatcritic</td>
+                                        <td class="note">8/10</td>
+                                        <td>0</td>
+                                        <td class="text-muted-sr">03/12/2026</td>
+                                        <td>
+                                            <div class="d-flex justify-content-end gap-1">
+                                                <form method="post" action="#">
+                                                    <input type="hidden" name="id" value="8" />
+                                                    <button type="submit" class="btn sr-btn-icone" title="Épingler">
+                                                        <i class="bi bi-pin-angle"></i>
+                                                    </button>
+                                                </form>
+                                                <a class="btn sr-btn-icone" href="#page-modifier" title="Modifier"
+                                                    ><i class="bi bi-pencil"></i
+                                                ></a>
+                                                <form
+                                                    method="post"
+                                                    action="#"
+                                                    onsubmit="return confirm('Supprimer cette critique ?');"
+                                                >
+                                                    <input type="hidden" name="id" value="8" />
+                                                    <input type="hidden" name="retour" value="admin" />
+                                                    <button
+                                                        type="submit"
+                                                        class="btn sr-btn-icone sr-btn-danger"
+                                                        title="Supprimer"
+                                                    >
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center gap-3">
+                                                <span
+                                                    class="sr-mini-pochette"
+                                                    style="
+                                                        background: linear-gradient(
+                                                            135deg,
+                                                            hsl(329, 65%, 45%),
+                                                            hsl(9, 70%, 22%)
+                                                        );
+                                                    "
+                                                    >B</span
+                                                >
+                                                <div>
+                                                    <a href="#page-critique-7" class="fw-bold">Blonde</a>
+                                                    <div class="small text-muted-sr">Frank Ocean</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>vinylvibes</td>
+                                        <td class="note">9/10</td>
+                                        <td>1</td>
+                                        <td class="text-muted-sr">01/12/2026</td>
+                                        <td>
+                                            <div class="d-flex justify-content-end gap-1">
+                                                <form method="post" action="#">
+                                                    <input type="hidden" name="id" value="7" />
+                                                    <button type="submit" class="btn sr-btn-icone" title="Épingler">
+                                                        <i class="bi bi-pin-angle"></i>
+                                                    </button>
+                                                </form>
+                                                <a class="btn sr-btn-icone" href="#page-modifier" title="Modifier"
+                                                    ><i class="bi bi-pencil"></i
+                                                ></a>
+                                                <form
+                                                    method="post"
+                                                    action="#"
+                                                    onsubmit="return confirm('Supprimer cette critique ?');"
+                                                >
+                                                    <input type="hidden" name="id" value="7" />
+                                                    <input type="hidden" name="retour" value="admin" />
+                                                    <button
+                                                        type="submit"
+                                                        class="btn sr-btn-icone sr-btn-danger"
+                                                        title="Supprimer"
+                                                    >
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center gap-3">
+                                                <span
+                                                    class="sr-mini-pochette"
+                                                    style="
+                                                        background: linear-gradient(
+                                                            135deg,
+                                                            hsl(282, 65%, 45%),
+                                                            hsl(322, 70%, 22%)
+                                                        );
+                                                    "
+                                                    >MO</span
+                                                >
+                                                <div>
+                                                    <a href="#page-critique-6" class="fw-bold">Master of Puppets</a>
+                                                    <div class="small text-muted-sr">Metallica</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>jazzlover</td>
+                                        <td class="note">8/10</td>
+                                        <td>0</td>
+                                        <td class="text-muted-sr">20/11/2026</td>
+                                        <td>
+                                            <div class="d-flex justify-content-end gap-1">
+                                                <form method="post" action="#">
+                                                    <input type="hidden" name="id" value="6" />
+                                                    <button type="submit" class="btn sr-btn-icone" title="Épingler">
+                                                        <i class="bi bi-pin-angle"></i>
+                                                    </button>
+                                                </form>
+                                                <a class="btn sr-btn-icone" href="#page-modifier" title="Modifier"
+                                                    ><i class="bi bi-pencil"></i
+                                                ></a>
+                                                <form
+                                                    method="post"
+                                                    action="#"
+                                                    onsubmit="return confirm('Supprimer cette critique ?');"
+                                                >
+                                                    <input type="hidden" name="id" value="6" />
+                                                    <input type="hidden" name="retour" value="admin" />
+                                                    <button
+                                                        type="submit"
+                                                        class="btn sr-btn-icone sr-btn-danger"
+                                                        title="Supprimer"
+                                                    >
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center gap-3">
+                                                <span
+                                                    class="sr-mini-pochette"
+                                                    style="
+                                                        background: linear-gradient(
+                                                            135deg,
+                                                            hsl(235, 65%, 45%),
+                                                            hsl(275, 70%, 22%)
+                                                        );
+                                                    "
+                                                    >M</span
+                                                >
+                                                <div>
+                                                    <a href="#page-critique-5" class="fw-bold">Multitude</a>
+                                                    <div class="small text-muted-sr">Stromae</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>beatcritic</td>
+                                        <td class="note">7/10</td>
+                                        <td>0</td>
+                                        <td class="text-muted-sr">15/11/2026</td>
+                                        <td>
+                                            <div class="d-flex justify-content-end gap-1">
+                                                <form method="post" action="#">
+                                                    <input type="hidden" name="id" value="5" />
+                                                    <button type="submit" class="btn sr-btn-icone" title="Épingler">
+                                                        <i class="bi bi-pin-angle"></i>
+                                                    </button>
+                                                </form>
+                                                <a class="btn sr-btn-icone" href="#page-modifier" title="Modifier"
+                                                    ><i class="bi bi-pencil"></i
+                                                ></a>
+                                                <form
+                                                    method="post"
+                                                    action="#"
+                                                    onsubmit="return confirm('Supprimer cette critique ?');"
+                                                >
+                                                    <input type="hidden" name="id" value="5" />
+                                                    <input type="hidden" name="retour" value="admin" />
+                                                    <button
+                                                        type="submit"
+                                                        class="btn sr-btn-icone sr-btn-danger"
+                                                        title="Supprimer"
+                                                    >
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center gap-3">
+                                                <span
+                                                    class="sr-mini-pochette"
+                                                    style="
+                                                        background: linear-gradient(
+                                                            135deg,
+                                                            hsl(188, 65%, 45%),
+                                                            hsl(228, 70%, 22%)
+                                                        );
+                                                    "
+                                                    >OC</span
+                                                >
+                                                <div>
+                                                    <a href="#page-critique-4" class="fw-bold">OK Computer</a>
+                                                    <div class="small text-muted-sr">Radiohead</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>vinylvibes</td>
+                                        <td class="note">9/10</td>
+                                        <td>1</td>
+                                        <td class="text-muted-sr">10/11/2026</td>
+                                        <td>
+                                            <div class="d-flex justify-content-end gap-1">
+                                                <form method="post" action="#">
+                                                    <input type="hidden" name="id" value="4" />
+                                                    <button type="submit" class="btn sr-btn-icone" title="Épingler">
+                                                        <i class="bi bi-pin-angle"></i>
+                                                    </button>
+                                                </form>
+                                                <a class="btn sr-btn-icone" href="#page-modifier" title="Modifier"
+                                                    ><i class="bi bi-pencil"></i
+                                                ></a>
+                                                <form
+                                                    method="post"
+                                                    action="#"
+                                                    onsubmit="return confirm('Supprimer cette critique ?');"
+                                                >
+                                                    <input type="hidden" name="id" value="4" />
+                                                    <input type="hidden" name="retour" value="admin" />
+                                                    <button
+                                                        type="submit"
+                                                        class="btn sr-btn-icone sr-btn-danger"
+                                                        title="Supprimer"
+                                                    >
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center gap-3">
+                                                <span
+                                                    class="sr-mini-pochette"
+                                                    style="
+                                                        background: linear-gradient(
+                                                            135deg,
+                                                            hsl(141, 65%, 45%),
+                                                            hsl(181, 70%, 22%)
+                                                        );
+                                                    "
+                                                    >KO</span
+                                                >
+                                                <div>
+                                                    <a href="#page-critique-3" class="fw-bold">Kind of Blue</a>
+                                                    <div class="small text-muted-sr">Miles Davis</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>jazzlover</td>
+                                        <td class="note">10/10</td>
+                                        <td>1</td>
+                                        <td class="text-muted-sr">08/11/2026</td>
+                                        <td>
+                                            <div class="d-flex justify-content-end gap-1">
+                                                <form method="post" action="#">
+                                                    <input type="hidden" name="id" value="3" />
+                                                    <button type="submit" class="btn sr-btn-icone" title="Épingler">
+                                                        <i class="bi bi-pin-angle"></i>
+                                                    </button>
+                                                </form>
+                                                <a class="btn sr-btn-icone" href="#page-modifier" title="Modifier"
+                                                    ><i class="bi bi-pencil"></i
+                                                ></a>
+                                                <form
+                                                    method="post"
+                                                    action="#"
+                                                    onsubmit="return confirm('Supprimer cette critique ?');"
+                                                >
+                                                    <input type="hidden" name="id" value="3" />
+                                                    <input type="hidden" name="retour" value="admin" />
+                                                    <button
+                                                        type="submit"
+                                                        class="btn sr-btn-icone sr-btn-danger"
+                                                        title="Supprimer"
+                                                    >
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center gap-3">
+                                                <span
+                                                    class="sr-mini-pochette"
+                                                    style="
+                                                        background: linear-gradient(
+                                                            135deg,
+                                                            hsl(94, 65%, 45%),
+                                                            hsl(134, 70%, 22%)
+                                                        );
+                                                    "
+                                                    >TP</span
+                                                >
+                                                <div>
+                                                    <a href="#page-critique-2" class="fw-bold">To Pimp a Butterfly</a>
+                                                    <div class="small text-muted-sr">Kendrick Lamar</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>beatcritic</td>
+                                        <td class="note">10/10</td>
+                                        <td>3</td>
+                                        <td class="text-muted-sr">05/11/2026</td>
+                                        <td>
+                                            <div class="d-flex justify-content-end gap-1">
+                                                <form method="post" action="#">
+                                                    <input type="hidden" name="id" value="2" />
+                                                    <button type="submit" class="btn sr-btn-icone" title="Épingler">
+                                                        <i class="bi bi-pin-angle"></i>
+                                                    </button>
+                                                </form>
+                                                <a class="btn sr-btn-icone" href="#page-modifier" title="Modifier"
+                                                    ><i class="bi bi-pencil"></i
+                                                ></a>
+                                                <form
+                                                    method="post"
+                                                    action="#"
+                                                    onsubmit="return confirm('Supprimer cette critique ?');"
+                                                >
+                                                    <input type="hidden" name="id" value="2" />
+                                                    <input type="hidden" name="retour" value="admin" />
+                                                    <button
+                                                        type="submit"
+                                                        class="btn sr-btn-icone sr-btn-danger"
+                                                        title="Supprimer"
+                                                    >
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                    <section id="page-admin-utilisateurs" class="pb-5 mb-5 border-bottom border-secondary-subtle">
+                        <p class="small fw-bold text-uppercase text-muted-sr mb-3">
+                            <i class="bi bi-file-earmark-code"></i> admin-utilisateurs.html · Gérer les utilisateurs
+                        </p>
+
+                        <a class="sr-lien-discret small d-inline-block mb-3" href="#page-admin">
+                            <i class="bi bi-chevron-left"></i> Administration
+                        </a>
+                        <h1 class="h2 mb-4">Gérer les utilisateurs</h1>
+
+                        <div class="table-responsive">
+                            <table class="table table-sr table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Pseudo</th>
+                                        <th>Email</th>
+                                        <th>Critiques</th>
+                                        <th>Rôle</th>
+                                        <th class="text-end">Supprimer</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <span class="sr-avatar me-2">A</span>
+                                            <span class="fw-bold">admin</span>
+                                            <span class="small text-muted-sr">(toi)</span>
+                                        </td>
+                                        <td class="text-muted-sr">admin@soundreview.test</td>
+                                        <td>0</td>
+                                        <td>
+                                            <span class="badge sr-role sr-role-3">Administrateur</span>
+                                        </td>
+                                        <td class="text-end"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <span class="sr-avatar me-2">B</span>
+                                            <span class="fw-bold">beatcritic</span>
+                                        </td>
+                                        <td class="text-muted-sr">beat@soundreview.test</td>
+                                        <td>3</td>
+                                        <td>
+                                            <form method="post" action="#" class="d-flex gap-2">
+                                                <input type="hidden" name="id" value="3" />
+                                                <input type="hidden" name="action" value="role" />
+                                                <select
+                                                    name="role"
+                                                    class="form-select form-select-sm w-auto"
+                                                    onchange="this.form.submit()"
+                                                >
+                                                    <option value="1">Utilisateur</option>
+                                                    <option value="2" selected>Critique</option>
+                                                    <option value="3">Administrateur</option>
+                                                </select>
+                                            </form>
+                                        </td>
+                                        <td class="text-end">
+                                            <form
+                                                method="post"
+                                                action="#"
+                                                onsubmit="
+                                                    return confirm('Supprimer ce compte et toutes ses critiques ?');
+                                                "
+                                            >
+                                                <input type="hidden" name="id" value="3" />
+                                                <input type="hidden" name="action" value="supprimer" />
+                                                <button
+                                                    type="submit"
+                                                    class="btn sr-btn-icone sr-btn-danger"
+                                                    title="Supprimer"
+                                                >
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <span class="sr-avatar me-2">J</span>
+                                            <span class="fw-bold">jazzlover</span>
+                                        </td>
+                                        <td class="text-muted-sr">jazz@soundreview.test</td>
+                                        <td>2</td>
+                                        <td>
+                                            <form method="post" action="#" class="d-flex gap-2">
+                                                <input type="hidden" name="id" value="4" />
+                                                <input type="hidden" name="action" value="role" />
+                                                <select
+                                                    name="role"
+                                                    class="form-select form-select-sm w-auto"
+                                                    onchange="this.form.submit()"
+                                                >
+                                                    <option value="1">Utilisateur</option>
+                                                    <option value="2" selected>Critique</option>
+                                                    <option value="3">Administrateur</option>
+                                                </select>
+                                            </form>
+                                        </td>
+                                        <td class="text-end">
+                                            <form
+                                                method="post"
+                                                action="#"
+                                                onsubmit="
+                                                    return confirm('Supprimer ce compte et toutes ses critiques ?');
+                                                "
+                                            >
+                                                <input type="hidden" name="id" value="4" />
+                                                <input type="hidden" name="action" value="supprimer" />
+                                                <button
+                                                    type="submit"
+                                                    class="btn sr-btn-icone sr-btn-danger"
+                                                    title="Supprimer"
+                                                >
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <span class="sr-avatar me-2">V</span>
+                                            <span class="fw-bold">vinylvibes</span>
+                                        </td>
+                                        <td class="text-muted-sr">vinyl@soundreview.test</td>
+                                        <td>3</td>
+                                        <td>
+                                            <form method="post" action="#" class="d-flex gap-2">
+                                                <input type="hidden" name="id" value="2" />
+                                                <input type="hidden" name="action" value="role" />
+                                                <select
+                                                    name="role"
+                                                    class="form-select form-select-sm w-auto"
+                                                    onchange="this.form.submit()"
+                                                >
+                                                    <option value="1">Utilisateur</option>
+                                                    <option value="2" selected>Critique</option>
+                                                    <option value="3">Administrateur</option>
+                                                </select>
+                                            </form>
+                                        </td>
+                                        <td class="text-end">
+                                            <form
+                                                method="post"
+                                                action="#"
+                                                onsubmit="
+                                                    return confirm('Supprimer ce compte et toutes ses critiques ?');
+                                                "
+                                            >
+                                                <input type="hidden" name="id" value="2" />
+                                                <input type="hidden" name="action" value="supprimer" />
+                                                <button
+                                                    type="submit"
+                                                    class="btn sr-btn-icone sr-btn-danger"
+                                                    title="Supprimer"
+                                                >
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <span class="sr-avatar me-2">L</span>
+                                            <span class="fw-bold">lecteur1</span>
+                                        </td>
+                                        <td class="text-muted-sr">lecteur1@soundreview.test</td>
+                                        <td>0</td>
+                                        <td>
+                                            <form method="post" action="#" class="d-flex gap-2">
+                                                <input type="hidden" name="id" value="5" />
+                                                <input type="hidden" name="action" value="role" />
+                                                <select
+                                                    name="role"
+                                                    class="form-select form-select-sm w-auto"
+                                                    onchange="this.form.submit()"
+                                                >
+                                                    <option value="1" selected>Utilisateur</option>
+                                                    <option value="2">Critique</option>
+                                                    <option value="3">Administrateur</option>
+                                                </select>
+                                            </form>
+                                        </td>
+                                        <td class="text-end">
+                                            <form
+                                                method="post"
+                                                action="#"
+                                                onsubmit="
+                                                    return confirm('Supprimer ce compte et toutes ses critiques ?');
+                                                "
+                                            >
+                                                <input type="hidden" name="id" value="5" />
+                                                <input type="hidden" name="action" value="supprimer" />
+                                                <button
+                                                    type="submit"
+                                                    class="btn sr-btn-icone sr-btn-danger"
+                                                    title="Supprimer"
+                                                >
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <span class="sr-avatar me-2">L</span>
+                                            <span class="fw-bold">lecteur2</span>
+                                        </td>
+                                        <td class="text-muted-sr">lecteur2@soundreview.test</td>
+                                        <td>0</td>
+                                        <td>
+                                            <form method="post" action="#" class="d-flex gap-2">
+                                                <input type="hidden" name="id" value="6" />
+                                                <input type="hidden" name="action" value="role" />
+                                                <select
+                                                    name="role"
+                                                    class="form-select form-select-sm w-auto"
+                                                    onchange="this.form.submit()"
+                                                >
+                                                    <option value="1" selected>Utilisateur</option>
+                                                    <option value="2">Critique</option>
+                                                    <option value="3">Administrateur</option>
+                                                </select>
+                                            </form>
+                                        </td>
+                                        <td class="text-end">
+                                            <form
+                                                method="post"
+                                                action="#"
+                                                onsubmit="
+                                                    return confirm('Supprimer ce compte et toutes ses critiques ?');
+                                                "
+                                            >
+                                                <input type="hidden" name="id" value="6" />
+                                                <input type="hidden" name="action" value="supprimer" />
+                                                <button
+                                                    type="submit"
+                                                    class="btn sr-btn-icone sr-btn-danger"
+                                                    title="Supprimer"
+                                                >
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </main>
+                <footer class="sr-footer">SoundReview · Projet IPSSI 2026</footer>
+            </div>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="../assets/js/filtre.js"></script>
+        <script src="js/like.js"></script>
+    </body>
+</html>
