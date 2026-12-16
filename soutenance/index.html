@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoundReview : soutenance et démo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--fond:#121212;--carte:#1c1c1c;--bord:#2a2a2a;--texte:#f2f2f2;--gris:#a7a7a7;--vert:#22d867}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--texte);font:15px/1.6 Inter,system-ui,sans-serif}
+main{max-width:900px;margin:0 auto;padding:40px 24px 60px}
+h1,h2{font-family:Montserrat,sans-serif;margin:0}
+h1{font-size:34px;font-weight:800}
+h1 span{color:var(--vert)}
+.sous-titre{color:var(--gris);margin:6px 0 32px}
+h2{font-size:20px;margin:36px 0 14px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--vert)}
+.carte{background:var(--carte);border:1px solid var(--bord);border-radius:10px;padding:16px 20px;margin-bottom:12px}
+.carte b{color:var(--vert)}
+table{width:100%;border-collapse:collapse}
+td{padding:7px 0;border-bottom:1px solid var(--bord);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td:first-child{width:130px;color:var(--gris)}
+ul{margin:8px 0 0;padding-left:20px}
+ol{list-style:none;counter-reset:etape;padding:0;margin:0}
+ol li{counter-increment:etape;position:relative;padding-left:48px}
+ol li::before{content:counter(etape);position:absolute;left:16px;top:16px;width:22px;height:22px;border-radius:50%;background:var(--vert);color:#000;font-weight:700;font-size:13px;display:grid;place-items:center}
+code{background:#2a2a2a;padding:1px 6px;border-radius:4px;font-size:13px}
+.comptes{color:var(--gris);margin-bottom:12px}
+.comptes strong{color:var(--texte)}
+@media print{body{background:#fff;color:#000}.carte{background:#fff;border-color:#ccc}.sous-titre,td:first-child,.comptes{color:#444}code{background:#eee}main{padding:0}}
+</style>
+</head>
+<body>
+<main>
+<h1>Sound<span>Review</span></h1>
+<p class="sous-titre">Groupe [n°] · [Prénom NOM] ×6 · Plateforme de critiques d'albums de musique</p>
+
+<h2>1. Le discours (≈ 5 min)</h2>
+
+<div class="carte"><b>Introduction.</b> « Bonjour, nous sommes le groupe [n°] : [noms]. Nous allons vous présenter SoundReview, notre plateforme de critiques d'albums de musique. »</div>
+
+<div class="carte"><b>Contexte.</b> Projet en mode piscine sur le sujet REVIEWEO : une plateforme de critiques et de notes en ligne. Nous avons choisi les albums de musique, un thème qui nous parle et qui se prête bien aux genres et aux notes.</div>
+
+<div class="carte"><b>Le groupe et le rôle de chacun.</b>
+<table>
+<tr><td>[Prénom 1]</td><td>Base de données (MCD, MLD, script SQL), README et slides</td></tr>
+<tr><td>[Prénom 2]</td><td>Connexion PDO, inscription/connexion, sécurité, responsable Git</td></tr>
+<tr><td>[Prénom 3]</td><td>CRUD des critiques et tableau de bord du critique</td></tr>
+<tr><td>[Prénom 4]</td><td>Espace administrateur, chef de projet</td></tr>
+<tr><td>[Prénom 5]</td><td>Design et intégration HTML/CSS/Bootstrap</td></tr>
+<tr><td>[Prénom 6]</td><td>JavaScript : filtrage dynamique et likes en AJAX</td></tr>
+</table>
+</div>
+
+<div class="carte"><b>Problématique.</b> Comment permettre à des passionnés de publier et de partager des critiques d'albums, avec des droits différents selon qu'on est simple lecteur, critique ou administrateur, tout en gardant un site sécurisé ?</div>
+
+<div class="carte"><b>Solution.</b> Un site en PHP et MySQL, au design inspiré d'un lecteur de musique (fond noir, barre latérale, accent vert).
+<ul>
+<li>3 rôles : utilisateur (lire, filtrer, liker), critique (rédiger, modifier, supprimer ses critiques, tableau de bord), administrateur (tout gérer, modérer, épingler).</li>
+<li>Sécurité : mots de passe chiffrés avec <code>password_hash</code>, requêtes préparées PDO contre l'injection SQL, échappement de l'affichage avec <code>htmlspecialchars</code>, vérification du rôle en haut de chaque page protégée (<code>exigerRole</code>).</li>
+<li>Bonus réalisés : likes en AJAX, épinglage par l'admin, Bootstrap.</li>
+<li>Base imposée respectée, avec deux écarts : la table <code>likes</code> (LIKE est un mot réservé) et la colonne <code>epingle</code>.</li>
+</ul>
+</div>
+
+<div class="carte"><b>Conclusion.</b> Toutes les pages demandées et les bonus fonctionnent. Nous avons appris à nous répartir le travail à 6, à travailler avec Git (une branche par fonctionnalité, pull requests) et à relier le cours (CRUD, sessions, AJAX, MCD/MLD) à un vrai projet. Pistes d'amélioration : commentaires, pagination, vraies pochettes d'albums.</div>
+
+<h2>2. La démo, page par page</h2>
+
+<p class="comptes">Comptes de test, mot de passe <code>password123</code> : <strong>lecteur1</strong> (utilisateur), <strong>vinylvibes</strong> (critique), <strong>admin</strong>.</p>
+
+<ol>
+<li class="carte"><b>Accueil</b> (<code>index.php</code>) : grille de cartes avec pochette, note et genres. Les critiques épinglées s'affichent en premier. La recherche et les filtres par genre et par note se mettent à jour en direct, en JavaScript, sans recharger la page.</li>
+<li class="carte"><b>Page critique</b> (<code>critique.php?id=…</code>) : grande pochette, note, genres, auteur, date et texte complet. Avec un id qui n'existe pas, le site affiche « Critique introuvable ».</li>
+<li class="carte"><b>Inscription et connexion</b> : le mot de passe est stocké avec <code>password_hash</code>, et on peut se connecter avec son pseudo ou son email (<code>password_verify</code>).</li>
+<li class="carte"><b>Likes</b> (connecté en lecteur1) : le cœur envoie une requête AJAX à <code>api/like.php</code>, qui ajoute ou retire le like et renvoie le nouveau total en JSON. Le compteur change sans rechargement.</li>
+<li class="carte"><b>Tableau de bord</b> (connecté en vinylvibes) : mes critiques et mes statistiques, puis créer, modifier et supprimer une critique (CRUD complet). Un critique ne peut modifier que ses propres critiques.</li>
+<li class="carte"><b>Espace admin</b> (connecté en admin) : statistiques, gestion de toutes les critiques (modération, suppression), gestion des utilisateurs (changer le rôle, supprimer) et épinglage d'une critique, qu'on voit ensuite remonter en tête de l'accueil.</li>
+</ol>
+</main>
+</body>
+</html>
