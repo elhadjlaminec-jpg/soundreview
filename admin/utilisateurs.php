@@ -6,6 +6,7 @@ require_once __DIR__ . '/../includes/functions.php';
 exigerRole(ROLE_ADMIN);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    exigerCsrf('/soundreview/admin/utilisateurs.php');
     $id = (int) ($_POST['id'] ?? 0);
     $action = $_POST['action'] ?? '';
 
@@ -69,6 +70,7 @@ require __DIR__ . '/../includes/header.php';
                             <span class="badge sr-role sr-role-<?= $utilisateur['role'] ?>"><?= nomRole($utilisateur['role']) ?></span>
                         <?php else: ?>
                             <form method="post" class="d-flex gap-2">
+                                <?= champCsrf() ?>
                                 <input type="hidden" name="id" value="<?= $utilisateur['id'] ?>">
                                 <input type="hidden" name="action" value="role">
                                 <select name="role" class="form-select form-select-sm w-auto" onchange="this.form.submit()">
@@ -82,6 +84,7 @@ require __DIR__ . '/../includes/header.php';
                     <td class="text-end">
                         <?php if (!$moi): ?>
                             <form method="post" onsubmit="return confirm('Supprimer ce compte et toutes ses critiques ?');">
+                                <?= champCsrf() ?>
                                 <input type="hidden" name="id" value="<?= $utilisateur['id'] ?>">
                                 <input type="hidden" name="action" value="supprimer">
                                 <button type="submit" class="btn sr-btn-icone sr-btn-danger" title="Supprimer"><i class="bi bi-trash"></i></button>

@@ -12,6 +12,7 @@ $erreur = '';
 $identifiant = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    exigerCsrf('/soundreview/connexion.php');
     $identifiant = trim($_POST['identifiant'] ?? '');
     $motDePasse  = $_POST['password'] ?? '';
 
@@ -57,6 +58,7 @@ require __DIR__ . '/includes/header.php';
         <?php endif; ?>
 
         <form method="post" class="sr-formulaire">
+            <?= champCsrf() ?>
             <div class="mb-3">
                 <label for="identifiant" class="form-label">Pseudo ou email</label>
                 <input type="text" id="identifiant" name="identifiant" class="form-control"

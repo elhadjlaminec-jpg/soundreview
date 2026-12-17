@@ -13,6 +13,7 @@ $pseudo = '';
 $email = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    exigerCsrf('/soundreview/inscription.php');
     $pseudo       = trim($_POST['pseudo'] ?? '');
     $email        = trim($_POST['email'] ?? '');
     $motDePasse   = $_POST['password'] ?? '';
@@ -68,6 +69,7 @@ require __DIR__ . '/includes/header.php';
         <?php endif; ?>
 
         <form method="post" class="sr-formulaire">
+            <?= champCsrf() ?>
             <div class="mb-3">
                 <label for="pseudo" class="form-label">Pseudo</label>
                 <input type="text" id="pseudo" name="pseudo" class="form-control"

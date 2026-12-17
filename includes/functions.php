@@ -40,6 +40,29 @@ function ajouterMessage($texte, $type = 'success') {
     $_SESSION['message'] = ['texte' => $texte, 'type' => $type];
 }
 
+function jetonCsrf(): string {
+    if (empty($_SESSION['csrf'])) {
+        $_SESSION['csrf'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['csrf'];
+}
+
+function champCsrf(): string {
+    return '<input type="hidden" name="csrf" value="' . jetonCsrf() . '">';
+}
+
+function csrfValide(): bool {
+    return isset($_SESSION['csrf'], $_POST['csrf']) && is_string($_POST['csrf']) && hash_equals($_SESSION['csrf'], $_POST['csrf']);
+}
+
+function exigerCsrf(string $retour): void {
+    if (!csrfValide()) {
+        ajouterMessage('Le formulaire a expiré, recommence.', 'danger');
+        header('Location: ' . $retour);
+        exit;
+    }
+}
+
 function nomRole($role) {
     $noms = [1 => 'Utilisateur', 2 => 'Critique', 3 => 'Administrateur'];
     return $noms[$role] ?? 'Inconnu';

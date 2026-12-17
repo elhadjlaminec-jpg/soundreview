@@ -7,6 +7,7 @@
 <?php endif; ?>
 
 <form method="post" class="sr-formulaire">
+    <?= champCsrf() ?>
     <div class="row g-3">
         <div class="col-md-6">
             <label for="artiste" class="form-label">Artiste</label>

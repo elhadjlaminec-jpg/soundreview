@@ -57,6 +57,7 @@ require __DIR__ . '/../includes/header.php';
                     <td>
                         <div class="d-flex justify-content-end gap-1">
                             <form method="post" action="/soundreview/admin/epingler.php">
+                                <?= champCsrf() ?>
                                 <input type="hidden" name="id" value="<?= $critique['id'] ?>">
                                 <button type="submit" class="btn sr-btn-icone <?= $critique['epingle'] ? 'actif' : '' ?>"
                                         title="<?= $critique['epingle'] ? 'Désépingler' : 'Épingler' ?>">
@@ -65,6 +66,7 @@ require __DIR__ . '/../includes/header.php';
                             </form>
                             <a class="btn sr-btn-icone" href="/soundreview/dashboard/modifier.php?id=<?= $critique['id'] ?>" title="Modifier"><i class="bi bi-pencil"></i></a>
                             <form method="post" action="/soundreview/dashboard/supprimer.php" onsubmit="return confirm('Supprimer cette critique ?');">
+                                <?= champCsrf() ?>
                                 <input type="hidden" name="id" value="<?= $critique['id'] ?>">
                                 <input type="hidden" name="retour" value="admin">
                                 <button type="submit" class="btn sr-btn-icone sr-btn-danger" title="Supprimer"><i class="bi bi-trash"></i></button>

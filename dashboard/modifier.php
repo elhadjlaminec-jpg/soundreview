@@ -33,6 +33,7 @@ $valeurs = [
 $erreurs = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    exigerCsrf($_SERVER['REQUEST_URI']);
     require __DIR__ . '/../includes/valider-critique.php';
 
     if (empty($erreurs)) {

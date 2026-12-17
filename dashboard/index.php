@@ -83,6 +83,7 @@ require __DIR__ . '/../includes/header.php';
                 <div class="d-flex gap-1">
                     <a class="btn sr-btn-icone" href="/soundreview/dashboard/modifier.php?id=<?= $critique['id'] ?>" title="Modifier"><i class="bi bi-pencil"></i></a>
                     <form method="post" action="/soundreview/dashboard/supprimer.php" onsubmit="return confirm('Supprimer cette critique ?');">
+                        <?= champCsrf() ?>
                         <input type="hidden" name="id" value="<?= $critique['id'] ?>">
                         <button type="submit" class="btn sr-btn-icone sr-btn-danger" title="Supprimer"><i class="bi bi-trash"></i></button>
                     </form>

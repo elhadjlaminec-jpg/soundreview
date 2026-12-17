@@ -15,6 +15,8 @@ $retour = roleActuel() >= ROLE_ADMIN && ($_POST['retour'] ?? '') === 'admin'
     ? '/soundreview/admin/critiques.php'
     : '/soundreview/dashboard/index.php';
 
+exigerCsrf($retour);
+
 $requete = $pdo->prepare('SELECT id_user FROM critique WHERE id = ?');
 $requete->execute([$id]);
 $auteur = $requete->fetchColumn();

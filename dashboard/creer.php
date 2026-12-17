@@ -11,6 +11,7 @@ $valeurs = ['artiste' => '', 'album' => '', 'note' => '', 'contenu' => '', 'cate
 $erreurs = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    exigerCsrf('/soundreview/dashboard/creer.php');
     require __DIR__ . '/../includes/valider-critique.php';
 
     if (empty($erreurs)) {
