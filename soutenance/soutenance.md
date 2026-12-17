@@ -12,12 +12,12 @@
 
 | Membre | Rôle |
 |---|---|
-| [Prénom 1] | Base de données (MCD, MLD, script SQL), README et slides |
-| [Prénom 2] | Connexion PDO, inscription/connexion, sécurité, responsable Git |
-| [Prénom 3] | CRUD des critiques et tableau de bord du critique |
-| [Prénom 4] | Espace administrateur, chef de projet |
-| [Prénom 5] | Design et intégration HTML/CSS/Bootstrap |
-| [Prénom 6] | JavaScript : filtrage dynamique et likes en AJAX |
+| Chehd DEBILI | MCD et MLD |
+| Sami TORKHANI | Script SQL, README et JavaScript : filtrage dynamique et likes en AJAX |
+| El Hadji Lamine CAMARA | Connexion PDO, inscription/connexion, sécurité, responsable Git |
+| Ahmed OGBI | CRUD des critiques et tableau de bord du critique |
+| Ridwan BELKHATIR | Espace administrateur, chef de projet |
+| Eva PEROZENI | Design et intégration HTML/CSS/Bootstrap |
 
 **Problématique.** Comment permettre à des passionnés de publier et de partager des critiques d'albums, avec des droits différents selon qu'on est simple lecteur, critique ou administrateur, tout en gardant un site sécurisé ?
 
@@ -28,7 +28,7 @@
 - Bonus réalisés : likes en AJAX, épinglage par l'admin, Bootstrap.
 - Base imposée respectée, avec deux écarts : la table `likes` (LIKE est un mot réservé) et la colonne `epingle`.
 
-**Conclusion.** Toutes les pages demandées et les bonus fonctionnent. Nous avons appris à nous répartir le travail à 6, à travailler avec Git (une branche par fonctionnalité, pull requests) et à relier le cours (CRUD, sessions, AJAX, MCD/MLD) à un vrai projet. Pistes d'amélioration : commentaires, pagination, vraies pochettes d'albums.
+**Conclusion.** Toutes les pages demandées et les bonus fonctionnent. Nous avons appris à nous répartir le travail à 6, à travailler avec Git (un dépôt commun, code poussé sur main par le responsable Git) et à relier le cours (CRUD, sessions, AJAX, MCD/MLD) à un vrai projet. Pistes d'amélioration : commentaires, pagination, vraies pochettes d'albums.
 
 ## 2. La démo, page par page
 

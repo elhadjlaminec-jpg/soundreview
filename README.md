@@ -81,8 +81,8 @@ MCD et MLD dans `docs/`. Deux écarts avec le schéma imposé : la table `Like` 
 | Membre | Rôle |
 |---|---|
 | El Hadji Lamine CAMARA | Git, connexion PDO, inscription, connexion, sessions et rôles |
-| Sami TORKHANI | Base de données (MCD, MLD, script SQL) et README |
+| Chehd DEBILI | Base de données : MCD et MLD |
 | Ahmed OGBI | CRUD des critiques, tableau de bord |
 | Ridwan BELKHATIR | Espace administrateur, modération, épinglage, chef de projet |
 | Eva PEROZENI | Maquette et intégration HTML/CSS/Bootstrap |
-| Chehd DEBILI | JavaScript : filtrage dynamique et likes AJAX |
+| Sami TORKHANI | Script SQL, README et JavaScript : filtrage dynamique et likes AJAX |
