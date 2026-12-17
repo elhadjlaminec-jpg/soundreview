@@ -80,9 +80,9 @@ MCD et MLD dans `docs/`. Deux écarts avec le schéma imposé : la table `Like` 
 ## Équipe (groupe 4)
 | Membre | Rôle |
 |---|---|
-| El Hadji Lamine CAMARA | Git, connexion PDO, inscription, connexion et sessions |
-| Ridwan BELKHATIR | Base de données (MCD, MLD, script SQL) et README |
-| Eva PEROZENI | Maquette et intégration HTML/CSS/Bootstrap |
-| Chehd DEBILI | Espace administrateur, chef de projet |
+| El Hadji Lamine CAMARA | Git, connexion PDO, inscription, connexion, sessions et rôles |
+| Sami TORKHANI | Base de données (MCD, MLD, script SQL) et README |
 | Ahmed OGBI | CRUD des critiques, tableau de bord |
-| Sami TORKHANI | JavaScript : filtrage dynamique et likes AJAX |
+| Ridwan BELKHATIR | Espace administrateur, modération, épinglage, chef de projet |
+| Eva PEROZENI | Maquette et intégration HTML/CSS/Bootstrap |
+| Chehd DEBILI | JavaScript : filtrage dynamique et likes AJAX |
